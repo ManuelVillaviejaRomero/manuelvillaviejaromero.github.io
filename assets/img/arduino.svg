@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <rect width="640" height="360" fill="#0e1822"/>
+  <g fill="#0b5f66">
+    <rect x="96" y="64" width="448" height="208" rx="14"/>
+  </g>
+  <g fill="#d8b24a">
+    <circle cx="140" cy="84" r="5"/><circle cx="162" cy="84" r="5"/><circle cx="184" cy="84" r="5"/><circle cx="206" cy="84" r="5"/>
+    <circle cx="228" cy="84" r="5"/><circle cx="250" cy="84" r="5"/><circle cx="272" cy="84" r="5"/><circle cx="294" cy="84" r="5"/>
+    <circle cx="316" cy="84" r="5"/><circle cx="338" cy="84" r="5"/><circle cx="360" cy="84" r="5"/><circle cx="382" cy="84" r="5"/>
+    <circle cx="404" cy="84" r="5"/><circle cx="426" cy="84" r="5"/><circle cx="448" cy="84" r="5"/><circle cx="470" cy="84" r="5"/>
+  </g>
+  <rect x="124" y="108" width="392" height="136" rx="8" fill="#10180c"/>
+  <rect x="140" y="124" width="360" height="104" rx="4" fill="#9fd356"/>
+  <g font-family="Consolas, 'Courier New', monospace" font-size="30" fill="#1f3d0b">
+    <text x="160" y="168">HELLO, WORLD</text>
+    <text x="160" y="210">.... . .-.. .-..</text>
+  </g>
+  <circle cx="112" cy="316" r="26" fill="#ff5a5f" opacity="0.22"/>
+  <circle cx="112" cy="316" r="12" fill="#ff5a5f"/>
+  <path d="M112 272 V304" stroke="#9aa4b4" stroke-width="3"/>
+  <circle cx="528" cy="316" r="22" fill="#1b2430" stroke="#9aa4b4" stroke-width="3"/>
+  <circle cx="528" cy="316" r="6" fill="#9aa4b4"/>
+  <path d="M528 272 V294" stroke="#9aa4b4" stroke-width="3"/>
+</svg>

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manuel Villavieja Romero · Engineering portfolio</title>
+  <meta name="description" content="Mechanical engineering student at the University of Bath: CFD, simulation, games and electronics projects.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#projects">Skip to projects</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="#top">Manuel Villavieja Romero</a>
+      <nav aria-label="Sections">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <p class="eyebrow">Mechanical engineering · University of Bath</p>
+      <h1>I build simulations, games and electronics.</h1>
+      <p class="lead">From Mach 3 CFD in Ansys Fluent to a planet generator that runs plate tectonics, a complete roguelite game and Arduino projects. I'm a second-year mechanical engineering student looking for a 2027–28 industrial placement.</p>
+      <div class="actions">
+        <a class="button primary" href="#projects">See my projects</a>
+        <a class="button" href="https://github.com/ManuelVillaviejaRomero">GitHub profile</a>
+      </div>
+    </section>
+
+    <section id="projects" class="section wrap" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+      <div class="grid">
+
+        <!-- Each project is one <article> block. Copy a block to add a project. -->
+        <article class="card">
+          <img src="assets/img/missile-cfd.webp" width="640" height="360" loading="lazy"
+               alt="Static pressure on a finned missile at Mach 3, highest at the nose">
+          <div class="card-body">
+            <h3>Mach 3 missile CFD</h3>
+            <p>External aerodynamics of a finned missile in Ansys Fluent: drag and surface pressure at Mach 3, checked against normal-shock theory. Getting there meant fixing a mesh that failed on 0.16 mm fin-tip edges.</p>
+            <ul class="tags"><li>Ansys Fluent</li><li>Ansys Meshing</li><li>Compressible flow</li><li>k-ω SST</li></ul>
+            <p class="links"><a href="https://github.com/ManuelVillaviejaRomero/missile-cfd">Read the write-up</a></p>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="assets/img/hollowpoint.webp" width="960" height="540" loading="lazy"
+               alt="Hollowpoint gameplay: a glowing ship fights pink neon enemies in a dark arena">
+          <div class="card-body">
+            <h3>Hollowpoint</h3>
+            <p>A complete twin-stick roguelite with 14 weapons, 13 enemy types and 4 bosses. Every visual is procedural geometry and every sound is synthesised in Python. Runs at about 59 fps on integrated graphics.</p>
+            <ul class="tags"><li>Godot 4</li><li>GDScript</li><li>Python</li><li>numpy</li></ul>
+            <p class="links">
+              <a href="https://github.com/ManuelVillaviejaRomero/hollowpoint/releases/latest">Download for Windows</a>
+              <a href="https://github.com/ManuelVillaviejaRomero/hollowpoint">Code</a>
+            </p>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="assets/img/worldgen.webp" width="960" height="540" loading="lazy"
+               alt="Map of a generated planet: Voronoi cells coloured as ocean and land">
+          <div class="card-body">
+            <h3>worldgen</h3>
+            <p>A planet generator that simulates geography instead of drawing it. The surface is a Voronoi grid on a sphere, and plate tectonics (in beta) run on it as cellular-automata rules in a real-time viewer.</p>
+            <ul class="tags"><li>Python</li><li>numpy</li><li>SciPy</li><li>pygame</li></ul>
+            <p class="links"><a href="https://github.com/ManuelVillaviejaRomero/worldgen">Code</a></p>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="assets/img/neurax.webp" width="960" height="540" loading="lazy"
+               alt="Neurax home screen with three game cards">
+          <div class="card-body">
+            <h3>Neurax</h3>
+            <p>A desktop hub of short brain-training games. The first, multiple object tracking, has you follow highlighted targets as they blend in with distractors. Packaged as a Windows app with Electron.</p>
+            <ul class="tags"><li>React</li><li>TypeScript</li><li>Vite</li><li>Electron</li></ul>
+            <p class="links"><a href="https://github.com/ManuelVillaviejaRomero/neurax">Code</a></p>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="assets/img/arduino.svg" width="640" height="360" loading="lazy"
+               alt="Illustration of a two-line LCD module showing text, with a red LED">
+          <div class="card-body">
+            <h3>Arduino LCD and serial control</h3>
+            <p>An Arduino Uno drives an LCD, an LED and a buzzer, controlled from a Python menu over USB serial: Morse code, a reaction game, a countdown timer and a live clock.</p>
+            <ul class="tags"><li>Arduino</li><li>C++</li><li>Python</li><li>pyserial</li></ul>
+            <p class="links"><a href="https://github.com/ManuelVillaviejaRomero/arduino-lcd-serial">Code</a></p>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="assets/img/python.svg" width="640" height="360" loading="lazy"
+               alt="Illustration of a double pendulum and the chaotic path of its lower bob">
+          <div class="card-body">
+            <h3>Python mini-projects</h3>
+            <p>The small programs I learned Python with: Pong, a Pac-Man-style maze game, blackjack, a chaotic double-pendulum simulation, a stopwatch and a weather app.</p>
+            <ul class="tags"><li>Python</li><li>tkinter</li><li>PyQt5</li></ul>
+            <p class="links"><a href="https://github.com/ManuelVillaviejaRomero/python-mini-projects">Code</a></p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="skills" class="section wrap" aria-labelledby="skills-title">
+      <h2 id="skills-title">Skills</h2>
+      <div class="skills">
+        <div>
+          <h3>Engineering and simulation</h3>
+          <ul>
+            <li>CFD with Ansys Fluent and Ansys Meshing</li>
+            <li>FEA with Ansys Mechanical</li>
+            <li>CAD in Autodesk Inventor</li>
+            <li>MATLAB</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Programming</h3>
+          <ul>
+            <li>Python: numpy, SciPy, matplotlib, tkinter, PyQt5</li>
+            <li>TypeScript and React</li>
+            <li>GDScript (Godot)</li>
+            <li>C++ for Arduino</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Tools</h3>
+          <ul>
+            <li>Git and GitHub</li>
+            <li>Electron and Vite</li>
+            <li>AI pair programming with Claude Code</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section wrap about" aria-labelledby="about-title">
+      <h2 id="about-title">About</h2>
+      <p>I'm Manuel, a second-year mechanical engineering student at the University of Bath. I'm happiest when a problem needs a model of something physical and a way to check that model, whether that's a CFD result against shock-wave theory or a game's frame rate against what the hardware can do.</p>
+      <p>I build with modern tools, including AI pair programming with Claude Code. Each project's README says what it was built with.</p>
+    </section>
+
+    <section id="contact" class="section wrap contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <p>I'm looking for a 2027–28 industrial placement in mechanical or aerospace engineering.</p>
+      <div class="actions">
+        <a class="button primary" href="https://github.com/ManuelVillaviejaRomero">GitHub</a>
+        <!-- More ways to reach you. Remove the comment marks around a line to show it:
+        <a class="button" href="mailto:you@example.com">Email</a>
+        <a class="button" href="https://www.linkedin.com/in/your-profile/">LinkedIn</a>
+        <a class="button" href="assets/cv.pdf">CV (PDF)</a>
+        -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">© 2026 Manuel Villavieja Romero · Plain HTML and CSS, hosted on GitHub Pages</div>
+  </footer>
+</body>
+</html>

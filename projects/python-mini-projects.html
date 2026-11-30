@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python mini-projects · Manuel Villavieja Romero</title>
+  <meta name="description" content="The small programs I learned Python with: three games, a double-pendulum simulation, a stopwatch and a weather app.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../">Manuel Villavieja Romero</a>
+      <nav aria-label="Sections">
+        <a href="../#projects">Projects</a>
+        <a href="../#coursework">Coursework</a>
+        <a href="../#skills">Skills</a>
+        <a href="../#about">About</a>
+        <a href="../#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap project">
+    <p class="crumb"><a href="../#projects">← All projects</a></p>
+    <h1>Python mini-projects</h1>
+    <p class="lead">The small programs I learned Python with in 2026: three games, a physics simulation and two desktop apps.</p>
+    <ul class="tags"><li>Python</li><li>tkinter</li><li>PyQt5</li><li>requests</li></ul>
+    <div class="actions">
+      <a class="button primary" href="https://github.com/ManuelVillaviejaRomero/python-mini-projects">Code on GitHub</a>
+    </div>
+
+    <section aria-labelledby="pendulum">
+      <h2 id="pendulum">Double pendulum</h2>
+      <p>A double pendulum is a simple system that behaves chaotically, so tiny changes in the start position lead to completely different motion. You can drag the bobs, change the parameters with sliders, pause with Space and clear the trail.</p>
+      <figure>
+        <img src="../assets/img/python-mini-projects/double_pendulum.webp" width="1414" height="824" loading="lazy" alt="The double pendulum simulation, with the pendulum on the left and a panel of sliders and buttons on the right">
+        <figcaption>The simulation, with its control panel on the right.</figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="games">
+      <h2 id="games">Games</h2>
+      <div class="gallery">
+        <figure>
+          <img src="../assets/img/python-mini-projects/pong.webp" width="804" height="604" loading="lazy" alt="Pong: two paddles, a ball and the score at the top">
+          <figcaption>Pong for two players. The left player uses W and S and the right player uses the arrow keys, with sound effects from Windows beeps.</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/img/python-mini-projects/pacman.webp" width="588" height="700" loading="lazy" alt="A blue maze with pellets, four ghosts and the player">
+          <figcaption>A Pac-Man-style maze game with pellets, power pellets, side tunnels, four ghosts and three lives.</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/img/python-mini-projects/blackjack.webp" width="780" height="555" loading="lazy" alt="A green blackjack table with chips and buttons below it">
+          <figcaption>Blackjack against the dealer, starting with a $1,000 balance and chips from $10 to $500.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section aria-labelledby="apps">
+      <h2 id="apps">Apps</h2>
+      <p>The weather app takes a latitude and longitude and fetches the current weather from the OpenWeatherMap API. It shows the temperature, a description and an emoji, and shows an error message if a request fails. I built it on my own in VS Code.</p>
+      <figure class="narrow">
+        <img src="../assets/img/python-mini-projects/weather_app.webp" width="584" height="607" loading="lazy" alt="The weather app window with two input boxes and a Get Weather button">
+        <figcaption>The weather app, ready for coordinates.</figcaption>
+      </figure>
+      <p>There is also a stopwatch made with PyQt5, with start, stop and reset buttons.</p>
+    </section>
+
+    <section aria-labelledby="built">
+      <h2 id="built">How I built them</h2>
+      <p>The games and the simulation use tkinter, and the two apps use PyQt5, with requests for the weather app. Parts of these programs were written with help from Claude Code, an AI coding assistant.</p>
+    </section>
+
+    <nav class="pager" aria-label="More projects">
+      <a href="arduino-lcd-serial.html">← Arduino LCD and serial control</a>
+      <a href="missile-cfd.html">Mach 3 missile CFD →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">© 2026 Manuel Villavieja Romero · <a href="https://www.linkedin.com/in/manuel-villavieja-romero/">LinkedIn</a> · <a href="https://github.com/ManuelVillaviejaRomero">GitHub</a></div>
+  </footer>
+</body>
+</html>

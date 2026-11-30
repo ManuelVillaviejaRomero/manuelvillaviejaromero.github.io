@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>worldgen · Manuel Villavieja Romero</title>
+  <meta name="description" content="worldgen, a planet generator that simulates geography on a Voronoi grid on the sphere, starting with plate tectonics.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../">Manuel Villavieja Romero</a>
+      <nav aria-label="Sections">
+        <a href="../#projects">Projects</a>
+        <a href="../#coursework">Coursework</a>
+        <a href="../#skills">Skills</a>
+        <a href="../#about">About</a>
+        <a href="../#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap project">
+    <p class="crumb"><a href="../#projects">← All projects</a></p>
+    <h1>worldgen</h1>
+    <p class="lead">A planet generator that simulates geography instead of drawing it. The surface is a grid of cells on a sphere, and geological processes run on it as rules, starting with plate tectonics.</p>
+    <ul class="tags"><li>Python</li><li>numpy</li><li>SciPy</li><li>pygame</li><li>Claude Code</li></ul>
+    <div class="actions">
+      <a class="button primary" href="https://github.com/ManuelVillaviejaRomero/worldgen">Code on GitHub</a>
+    </div>
+
+    <figure>
+      <img src="../assets/img/worldgen/tectonics-lab.webp" width="1280" height="720"
+           alt="The tectonics lab: a globe and a flat map of the same planet, with plate numbers, speeds, motion arrows and hotspots">
+      <figcaption>The tectonics lab after 260 million simulated years. The globe and the flat map update live, with plate numbers, speeds, motion arrows and hotspots drawn on top.</figcaption>
+    </figure>
+
+    <div class="facts">
+      <div><strong>35,421</strong><span>cells of about 120 km in this run</span></div>
+      <div><strong>260 Myr</strong><span>simulated in under a minute on a laptop</span></div>
+      <div><strong>10</strong><span>plates at the end, after one rift</span></div>
+    </div>
+
+    <section aria-labelledby="grid">
+      <h2 id="grid">A grid on a sphere</h2>
+      <p>Most map generators work on a flat grid, which stretches badly near the poles and has a seam at the edges. worldgen divides the sphere itself into cells with a Voronoi tessellation, and only projects it to a flat map for display.</p>
+      <p>The cell centres come from a Fibonacci lattice, jittered and relaxed so the cells look natural and have similar sizes. One parameter sets the resolution, and the same seed always gives the same planet.</p>
+      <p>Neighbours are stored in flat arrays, so one simulation step over the whole planet is a single vectorised numpy operation.</p>
+      <div class="gallery">
+        <figure class="plain globe">
+          <img src="../assets/img/worldgen/globe-cells.webp" width="900" height="900" loading="lazy" alt="A globe divided into about 1,500 irregular Voronoi cells, each a different colour">
+          <figcaption>A coarse grid of 1,500 cells, shaded as a globe.</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/img/worldgen/grid-map.webp" width="1100" height="1100" loading="lazy" alt="Two maps: a 6,000-cell grid projected flat, and the cells within eight steps of one cell coloured by distance">
+          <figcaption>Top: a 6,000-cell grid projected flat. Bottom: the cells within eight steps of one cell, which neighbourhood rules use.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section aria-labelledby="tectonics">
+      <h2 id="tectonics">Plate tectonics</h2>
+      <p>I based the tectonics rules on Artifexian's Worldbuilder's Log series and its main source, Worldbuilding Pasta's An Apple Pie From Scratch, and turned the method into deterministic steps.</p>
+      <ul class="list">
+        <li>Plates are rigid and rotate about Euler poles, with a speed set by how much continent they carry.</li>
+        <li>Older ocean crust subducts, and continents collide and join together.</li>
+        <li>Ocean depth comes from the age of the crust.</li>
+        <li>Hotspots leave trails, mountains erode, and the largest plate rifts apart every so often.</li>
+      </ul>
+      <figure>
+        <img src="../assets/img/worldgen/plate-boundaries.webp" width="1600" height="800" loading="lazy" alt="World map of the simulated planet with plate boundaries drawn in green, red and yellow">
+        <figcaption>Plate boundaries: green where plates move apart, red where they collide and yellow where they slide past each other.</figcaption>
+      </figure>
+      <div class="gallery">
+        <figure>
+          <img src="../assets/img/worldgen/crust-age.webp" width="1600" height="800" loading="lazy" alt="World map of ocean crust age, yellow along the ridges and purple further away, with continents in grey">
+          <figcaption>Ocean crust age. Young crust (yellow) forms at the spreading ridges and gets older (purple) away from them. Continents are grey.</figcaption>
+        </figure>
+        <figure class="plain globe">
+          <img src="../assets/img/worldgen/globe-tectonics.webp" width="900" height="900" loading="lazy" alt="The simulated planet as a shaded globe with its plate boundaries">
+          <figcaption>The same planet as a globe.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section aria-labelledby="viewer">
+      <h2 id="viewer">Watching it run</h2>
+      <p>Every stage can be watched in real time, like a video game. The viewer shows the globe and the flat map side by side, and you can pause, step, paint cells and change the speed.</p>
+      <p>It also has a branching timeline. You can scrub back to any turn, and editing the past starts a new branch while keeping the original future.</p>
+      <p>In the tectonics lab you can drag a plate to change its motion, split a plate along a great circle, add hotspots and paint volcanic provinces.</p>
+    </section>
+
+    <section aria-labelledby="next">
+      <h2 id="next">What comes next</h2>
+      <p>The cell grid is finished and tectonics is in beta. Next come erosion, winds and rainfall, rivers, climate zones and biomes, and after that evolution, cultures, languages and politics.</p>
+    </section>
+
+    <section aria-labelledby="built">
+      <h2 id="built">How I built it</h2>
+      <p>worldgen is written in Python, with numpy and SciPy for the maths, matplotlib for figures and pygame for the viewer. I built it with Claude Code, an AI coding assistant, as a pair programmer.</p>
+    </section>
+
+    <nav class="pager" aria-label="More projects">
+      <a href="hollowpoint.html">← Hollowpoint</a>
+      <a href="neurax.html">Neurax →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">© 2026 Manuel Villavieja Romero · <a href="https://www.linkedin.com/in/manuel-villavieja-romero/">LinkedIn</a> · <a href="https://github.com/ManuelVillaviejaRomero">GitHub</a></div>
+  </footer>
+</body>
+</html>

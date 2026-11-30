@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arduino LCD and serial control · Manuel Villavieja Romero</title>
+  <meta name="description" content="An Arduino Uno drives an LCD, an LED and a buzzer, controlled from a Python menu over USB serial.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../">Manuel Villavieja Romero</a>
+      <nav aria-label="Sections">
+        <a href="../#projects">Projects</a>
+        <a href="../#coursework">Coursework</a>
+        <a href="../#skills">Skills</a>
+        <a href="../#about">About</a>
+        <a href="../#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap project">
+    <p class="crumb"><a href="../#projects">← All projects</a></p>
+    <h1>Arduino LCD and serial control</h1>
+    <p class="lead">An Arduino Uno drives a two-line LCD, an LED and a buzzer, and a Python program on the PC controls it over USB serial with a menu of small programs.</p>
+    <ul class="tags"><li>Arduino</li><li>C++</li><li>Python</li><li>pyserial</li><li>Claude Code</li></ul>
+    <div class="actions">
+      <a class="button primary" href="https://github.com/ManuelVillaviejaRomero/arduino-lcd-serial">Code on GitHub</a>
+    </div>
+
+    <figure class="diagram">
+      <img src="../assets/img/arduino-lcd-serial/system.svg" width="960" height="400"
+           alt="Diagram: the PC runs a Python menu and sends text commands such as LCD:HELLO|WORLD over USB serial to an Arduino Uno, which replies OK:LCD and drives a two-line LCD, an LED and buzzer on pin D6, and the on-board LED on pin 13">
+      <figcaption>The PC sends one text command at a time, and the Arduino acts on it and replies.</figcaption>
+    </figure>
+
+    <section aria-labelledby="protocol">
+      <h2 id="protocol">How it works</h2>
+      <p>The Arduino runs a small command interpreter. The PC sends one command per line at 9600 baud, and the Arduino acts on it and replies, so the Python side always knows the command arrived.</p>
+      <table class="spec">
+        <thead>
+          <tr><th scope="col">Command</th><th scope="col">What it does, and the reply</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>LED_ON</code>, <code>LED_OFF</code></td><td>Turns the pin 13 LED on or off. Replies <code>OK:ON</code> or <code>OK:OFF</code>.</td></tr>
+          <tr><td><code>LCD:line 1|line 2</code></td><td>Writes both lines of the LCD. Replies <code>OK:LCD</code>.</td></tr>
+          <tr><td><code>BEEP:ms</code></td><td>Buzzes and flashes for that many milliseconds. Replies <code>OK:BEEP</code>.</td></tr>
+          <tr><td><code>STARTUP</code></td><td>Plays three rising beeps. Replies <code>OK:STARTUP</code>.</td></tr>
+          <tr><td><code>SHUTDOWN</code></td><td>Plays one long beep. Replies <code>OK:SHUTDOWN</code>.</td></tr>
+          <tr><td>Anything else</td><td>Echoed back as <code>ECHO:</code> followed by the command.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="menu">
+      <h2 id="menu">What the Python side can do</h2>
+      <ul class="list">
+        <li>A blink test, plus startup and shutdown beeps.</li>
+        <li>The current time on the LCD.</li>
+        <li>Your own text on the display.</li>
+        <li>A message played in Morse code.</li>
+        <li>A countdown timer.</li>
+        <li>A reaction game.</li>
+        <li>A diagnostics routine.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="wiring">
+      <h2 id="wiring">Wiring</h2>
+      <p>The LCD runs in 4-bit mode, so it only needs six signal wires. The LED and buzzer share pin D6 in series.</p>
+      <figure class="diagram">
+        <img src="../assets/img/arduino-lcd-serial/wiring.svg" width="960" height="600" loading="lazy"
+             alt="Wiring diagram: Arduino D12 to LCD RS, D11 to E, D5 to D4, D4 to D5, D3 to D6, D2 to D7, 5V to VDD and GND to VSS. V0 goes to a potentiometer or GND, the backlight A to 5V through a resistor and K to GND. D6 drives an LED and buzzer in series to GND.">
+        <figcaption>The wiring, taken from the notes at the top of the sketch.</figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="built">
+      <h2 id="built">How I built it</h2>
+      <p>The sketch is Arduino C++ with the LiquidCrystal library, and the PC side is Python with pyserial. Parts were written with help from Claude Code, an AI coding assistant.</p>
+    </section>
+
+    <nav class="pager" aria-label="More projects">
+      <a href="neurax.html">← Neurax</a>
+      <a href="python-mini-projects.html">Python mini-projects →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">© 2026 Manuel Villavieja Romero · <a href="https://www.linkedin.com/in/manuel-villavieja-romero/">LinkedIn</a> · <a href="https://github.com/ManuelVillaviejaRomero">GitHub</a></div>
+  </footer>
+</body>
+</html>

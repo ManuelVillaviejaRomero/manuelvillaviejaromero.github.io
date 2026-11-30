@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neurax · Manuel Villavieja Romero</title>
+  <meta name="description" content="Neurax, a desktop hub of short games that train visual attention and memory, built with React, TypeScript and Electron.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../">Manuel Villavieja Romero</a>
+      <nav aria-label="Sections">
+        <a href="../#projects">Projects</a>
+        <a href="../#coursework">Coursework</a>
+        <a href="../#skills">Skills</a>
+        <a href="../#about">About</a>
+        <a href="../#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap project">
+    <p class="crumb"><a href="../#projects">← All projects</a></p>
+    <h1>Neurax</h1>
+    <p class="lead">A desktop hub of short games that train visual attention and memory. The first game, multiple object tracking, is playable, and pattern recognition and memory games are planned.</p>
+    <ul class="tags"><li>React</li><li>TypeScript</li><li>Vite</li><li>Canvas API</li><li>Electron</li><li>Claude Code</li></ul>
+    <div class="actions">
+      <a class="button primary" href="https://github.com/ManuelVillaviejaRomero/neurax">Code on GitHub</a>
+    </div>
+
+    <figure>
+      <img src="../assets/img/neurax/home.webp" width="1280" height="800"
+           alt="The Neurax home screen with three game cards: multiple object tracking, pattern recognition and memory">
+      <figcaption>The home screen. Multiple object tracking is playable, and the other two games are marked as coming soon.</figcaption>
+    </figure>
+
+    <section aria-labelledby="mot">
+      <h2 id="mot">How the tracking game works</h2>
+      <p>Multiple object tracking is a well-known attention test. A few balls light up, then all of them start moving and look the same, and you have to keep track of the ones that were highlighted.</p>
+      <div class="gallery">
+        <figure>
+          <img src="../assets/img/neurax/instructions.webp" width="1280" height="800" loading="lazy" alt="The start screen with the rules and sliders for the game settings">
+          <figcaption>1. Start: the rules, plus sliders for the tracking time, the number of targets, the total number of balls, the speed and the randomness of the motion.</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/img/neurax/memorize.webp" width="1280" height="800" loading="lazy" alt="Nine balls, three of them highlighted in blue">
+          <figcaption>2. Memorise: the targets are highlighted for three seconds.</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/img/neurax/tracking.webp" width="1280" height="800" loading="lazy" alt="All the balls grey and moving, with a countdown in the corner">
+          <figcaption>3. Track: every ball turns grey and moves while a timer counts down.</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/img/neurax/select.webp" width="1280" height="800" loading="lazy" alt="The balls frozen in place with a prompt to select the tracked ones">
+          <figcaption>4. Select: the balls freeze, and Submit only unlocks once you have picked the right number.</figcaption>
+        </figure>
+      </div>
+      <p>Your score is the number of targets you found. By default there are three targets among nine balls, moving at 150 pixels per second.</p>
+    </section>
+
+    <section aria-labelledby="built">
+      <h2 id="built">How I built it</h2>
+      <p>The interface is React with TypeScript, built with Vite and styled with CSS Modules. The game itself is drawn on a canvas, and a game loop driven by requestAnimationFrame moves the balls and redraws each frame.</p>
+      <p>Electron wraps the app as a Windows program, and electron-builder makes the installer.</p>
+      <p>I built Neurax with Claude Code, an AI coding assistant, working from a project brief that sets out the structure and the coding rules.</p>
+    </section>
+
+    <nav class="pager" aria-label="More projects">
+      <a href="worldgen.html">← worldgen</a>
+      <a href="arduino-lcd-serial.html">Arduino LCD and serial control →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">© 2026 Manuel Villavieja Romero · <a href="https://www.linkedin.com/in/manuel-villavieja-romero/">LinkedIn</a> · <a href="https://github.com/ManuelVillaviejaRomero">GitHub</a></div>
+  </footer>
+</body>
+</html>

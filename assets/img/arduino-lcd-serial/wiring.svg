@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" font-family="system-ui, 'Segoe UI', Arial, sans-serif">
+  <title>Wiring between the Arduino Uno, the LCD, and the LED and buzzer</title>
+  <rect width="960" height="600" fill="#0e1822"/>
+
+  <rect x="40" y="30" width="210" height="390" rx="14" fill="#0b5f66" stroke="#43c6cd" stroke-width="2"/>
+  <text x="145" y="64" text-anchor="middle" fill="#e7ebf1" font-size="20" font-weight="700">Arduino Uno</text>
+  <rect x="710" y="30" width="210" height="390" rx="14" fill="#16222e" stroke="#2c3e50" stroke-width="2"/>
+  <text x="815" y="64" text-anchor="middle" fill="#e7ebf1" font-size="20" font-weight="700">Two-line LCD</text>
+
+  <g stroke-width="3">
+    <line x1="250" y1="100" x2="710" y2="100" stroke="#43c6cd"/>
+    <line x1="250" y1="140" x2="710" y2="140" stroke="#43c6cd"/>
+    <line x1="250" y1="180" x2="710" y2="180" stroke="#9fd356"/>
+    <line x1="250" y1="220" x2="710" y2="220" stroke="#9fd356"/>
+    <line x1="250" y1="260" x2="710" y2="260" stroke="#9fd356"/>
+    <line x1="250" y1="300" x2="710" y2="300" stroke="#9fd356"/>
+    <line x1="250" y1="350" x2="710" y2="350" stroke="#ff6b6b"/>
+    <line x1="250" y1="390" x2="710" y2="390" stroke="#9aa4b4"/>
+  </g>
+  <g font-size="16" font-family="Consolas, 'Courier New', monospace" fill="#e7ebf1">
+    <g text-anchor="end">
+      <text x="236" y="105">D12</text><text x="236" y="145">D11</text>
+      <text x="236" y="185">D5</text><text x="236" y="225">D4</text>
+      <text x="236" y="265">D3</text><text x="236" y="305">D2</text>
+      <text x="236" y="355">5V</text><text x="236" y="395">GND</text>
+    </g>
+    <text x="724" y="105">RS</text><text x="724" y="145">E</text>
+    <text x="724" y="185">D4</text><text x="724" y="225">D5</text>
+    <text x="724" y="265">D6</text><text x="724" y="305">D7</text>
+    <text x="724" y="355">VDD</text><text x="724" y="395">VSS</text>
+  </g>
+  <g fill="#9aa4b4" font-size="14" text-anchor="middle">
+    <text x="480" y="92">register select</text>
+    <text x="480" y="132">enable</text>
+    <text x="480" y="172">data lines (4-bit mode)</text>
+    <text x="480" y="342">power</text>
+    <text x="480" y="382">ground</text>
+  </g>
+
+  <g font-size="14" fill="#c8d0db">
+    <text x="710" y="458">V0 (contrast): potentiometer, or GND</text>
+    <text x="710" y="480">A (backlight +): 5V through a resistor</text>
+    <text x="710" y="502">K (backlight −): GND</text>
+  </g>
+  <g font-size="14" fill="#f2b84b">
+    <text x="710" y="556">Keep D0 and D1 free: they are</text>
+    <text x="710" y="576">the serial RX and TX pins.</text>
+  </g>
+
+  <text x="40" y="470" fill="#e7ebf1" font-size="17" font-weight="700">LED and buzzer, in series</text>
+  <g stroke="#9aa4b4" stroke-width="3">
+    <line x1="100" y1="530" x2="250" y2="530"/>
+    <line x1="290" y1="530" x2="400" y2="530"/>
+    <line x1="460" y1="530" x2="590" y2="530"/>
+  </g>
+  <text x="52" y="536" fill="#e7ebf1" font-size="16" font-family="Consolas, 'Courier New', monospace">D6</text>
+  <circle cx="270" cy="530" r="20" fill="#ff5a5f" opacity="0.25"/>
+  <circle cx="270" cy="530" r="12" fill="#ff5a5f"/>
+  <text x="270" y="575" text-anchor="middle" fill="#c8d0db" font-size="14">LED</text>
+  <rect x="400" y="505" width="60" height="50" rx="8" fill="#1b2430" stroke="#9aa4b4" stroke-width="3"/>
+  <circle cx="430" cy="530" r="8" fill="#9aa4b4"/>
+  <text x="430" y="580" text-anchor="middle" fill="#c8d0db" font-size="14">buzzer</text>
+  <text x="600" y="536" fill="#e7ebf1" font-size="16" font-family="Consolas, 'Courier New', monospace">GND</text>
+</svg>

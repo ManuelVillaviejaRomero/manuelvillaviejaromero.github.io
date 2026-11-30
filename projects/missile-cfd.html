@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mach 3 missile CFD · Manuel Villavieja Romero</title>
+  <meta name="description" content="A self-directed CFD study of a finned missile at Mach 3 in Ansys Fluent, from meshing to a drag estimate checked against theory.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../">Manuel Villavieja Romero</a>
+      <nav aria-label="Sections">
+        <a href="../#projects">Projects</a>
+        <a href="../#coursework">Coursework</a>
+        <a href="../#skills">Skills</a>
+        <a href="../#about">About</a>
+        <a href="../#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap project">
+    <p class="crumb"><a href="../#projects">← All projects</a></p>
+    <h1>Mach 3 missile CFD</h1>
+    <p class="lead">A self-directed CFD study of a finned missile at Mach 3 and sea level in Ansys Fluent 2025 R2. It covers meshing, solver set-up and a drag estimate checked against theory.</p>
+    <ul class="tags"><li>Ansys Fluent</li><li>Ansys Meshing</li><li>Compressible flow</li><li>k-ω SST</li></ul>
+    <div class="actions">
+      <a class="button primary" href="https://github.com/ManuelVillaviejaRomero/missile-cfd">Write-up on GitHub</a>
+    </div>
+
+    <figure>
+      <img src="../assets/img/missile-cfd/09-final-surface-pressure.webp" width="1242" height="360"
+           alt="Static pressure contours on the missile at Mach 3, red at the nose and blue along the body">
+      <figcaption>Static pressure on the missile at Mach 3. The peak, 1.05 MPa, is at the stagnation point on the nose.</figcaption>
+    </figure>
+
+    <div class="facts">
+      <div><strong>Mach 3</strong><span>at sea level</span></div>
+      <div><strong>≈ 11.9 kN</strong><span>drag</span></div>
+      <div><strong>≈ 1.47</strong><span>drag coefficient</span></div>
+      <div><strong>214k</strong><span>cells in the final mesh</span></div>
+    </div>
+
+    <section aria-labelledby="background">
+      <h2 id="background">Background</h2>
+      <p>Before using Fluent, I built a CFD workflow with SU2 and ParaView. I validated it on a NACA 0012 aerofoil at Mach 0.8 and 0° angle of attack, comparing the airspeed and pressure profiles with published data.</p>
+      <p>I also studied Cronvich's work at the Johns Hopkins Applied Physics Laboratory on missile aerodynamics.</p>
+    </section>
+
+    <section aria-labelledby="setup">
+      <h2 id="setup">Set-up</h2>
+      <table class="spec">
+        <tbody>
+          <tr><th scope="row">Geometry</th><td>2.86 m body, 127 mm diameter, rounded nose, four canards and four tail fins</td></tr>
+          <tr><th scope="row">Domain</th><td>Box enclosure, x and y ±3.17 m, z from −9.0 to 8.9 m</td></tr>
+          <tr><th scope="row">Flow</th><td>Mach 3 along the body axis, 101,325 Pa, 288.15 K</td></tr>
+          <tr><th scope="row">Solver</th><td>Density-based and steady, ideal gas with Sutherland viscosity</td></tr>
+          <tr><th scope="row">Turbulence model</th><td>k-ω SST</td></tr>
+          <tr><th scope="row">Boundaries</th><td>Pressure far-field on the inlet, outlet and sides, and a wall on the missile</td></tr>
+          <tr><th scope="row">Numerics</th><td>First order with high-speed numerics, Courant number 1, FMG initialisation</td></tr>
+          <tr><th scope="row">Mesh</th><td>213,967 tetrahedral cells, with 11,532 faces on the missile (1.41 m²)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="mesh">
+      <h2 id="mesh">Getting a mesh</h2>
+      <p>The first meshes kept failing at the tips of the canards and tail fins, where Ansys reported surfaces that could not be meshed with acceptable quality.</p>
+      <div class="gallery">
+        <figure>
+          <img src="../assets/img/missile-cfd/02-failed-mesh.webp" width="1280" height="520" loading="lazy" alt="Ansys Meshing showing the failed mesh">
+          <figcaption>The failed mesh.</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/img/missile-cfd/03-problem-faces-fin-tips.webp" width="487" height="394" loading="lazy" alt="Close-up of a fin tip with the faces Ansys flagged highlighted">
+          <figcaption>The faces Ansys flagged at a fin tip.</figcaption>
+        </figure>
+      </div>
+      <p>The cause was each fin's flat trailing-edge face, which tapers to an edge only 0.157 mm long at the tip. That is far smaller than any sensible element. I merged each trailing-edge face with its neighbouring side face using virtual cells, eight merges in total, done by hand as the automatic virtual topology failed. The patch-conforming mesher then worked.</p>
+      <figure class="narrow">
+        <img src="../assets/img/missile-cfd/04-virtual-cells.webp" width="486" height="733" loading="lazy" alt="The Ansys menu used to merge faces into virtual cells">
+        <figcaption>Merging faces with virtual cells.</figcaption>
+      </figure>
+      <p>A shortcut nearly hid a bigger problem. The Patch Independent method meshed without errors, but it had dropped the missile surface completely, leaving only the inlet, outlet and far-field zones. Its warnings were the clue, and I now check the boundary zones after every remesh.</p>
+      <figure class="narrow">
+        <img src="../assets/img/missile-cfd/05-boundaries.webp" width="529" height="397" loading="lazy" alt="Fluent's boundary zone list including the missile wall">
+        <figcaption>The boundary zones, with the missile wall present.</figcaption>
+      </figure>
+      <p>The first mesh also had 6.29 million cells, too many for a laptop, so I coarsened it to about 214,000 cells.</p>
+      <figure>
+        <img src="../assets/img/missile-cfd/06-mesh-quality.webp" width="1150" height="103" loading="lazy" alt="Fluent's mesh quality report">
+        <figcaption>The mesh quality report.</figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="typo">
+      <h2 id="typo">A typo worth a factor of ten</h2>
+      <p>The first results gave 114 kN of drag and 10 MPa at the nose. I traced this to the inlet far-field pressure, which had been typed as 1,001,325 Pa instead of 101,325 Pa, by reading the boundary conditions back out of Fluent's settings file.</p>
+      <figure>
+        <img src="../assets/img/missile-cfd/08-typo-10mpa.webp" width="1242" height="331" loading="lazy" alt="Surface pressure contours from the run with the typo, peaking near 10 MPa">
+        <figcaption>Surface pressure with the typo, about ten times too high.</figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="results">
+      <h2 id="results">Results</h2>
+      <p>With the typo fixed, the first-order solution gives a drag of about 11.9 kN, a drag coefficient of about 1.47 on the body cross-section (0.01267 m²), and a peak pressure of 1.05 MPa at the nose.</p>
+      <p>As a check, the flow speed at Mach 3 is 1021 m/s and the dynamic pressure is 638 kPa, so 11.9 kN over 0.01267 m² gives a drag coefficient of 1.47. Behind a normal shock at Mach 3 the pitot pressure is 12.06 times the free-stream pressure, which is 1.22 MPa at sea level. The CFD peak is 14% lower, which is expected for a first-order scheme on a coarse mesh.</p>
+      <figure>
+        <img src="../assets/img/missile-cfd/07-residuals.webp" width="1280" height="248" loading="lazy" alt="Residuals plot from the Fluent run">
+        <figcaption>Residuals during the run.</figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="next">
+      <h2 id="next">Next steps</h2>
+      <ul class="list">
+        <li>Second-order discretisation.</li>
+        <li>A mesh-independence study with at least three meshes.</li>
+        <li>Inflation layers on the missile to resolve the boundary layer.</li>
+        <li>Comparing the drag with semi-empirical estimates.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="built">
+      <h2 id="built">How I did it</h2>
+      <p>I used Ansys Workbench, Ansys Meshing and Ansys Fluent 2025 R2, and learned the workflow with step-by-step guidance from Claude, an AI assistant.</p>
+    </section>
+
+    <nav class="pager" aria-label="More projects">
+      <a href="python-mini-projects.html">← Python mini-projects</a>
+      <a href="hollowpoint.html">Hollowpoint →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">© 2026 Manuel Villavieja Romero · <a href="https://www.linkedin.com/in/manuel-villavieja-romero/">LinkedIn</a> · <a href="https://github.com/ManuelVillaviejaRomero">GitHub</a></div>
+  </footer>
+</body>
+</html>

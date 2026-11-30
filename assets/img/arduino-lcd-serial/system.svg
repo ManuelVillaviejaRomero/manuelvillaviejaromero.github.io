@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" font-family="system-ui, 'Segoe UI', Arial, sans-serif">
+  <title>How the PC, the Arduino Uno and the parts connect</title>
+  <defs>
+    <marker id="toUno" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#43c6cd"/></marker>
+    <marker id="toPc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#f2b84b"/></marker>
+    <marker id="out" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#9aa4b4"/></marker>
+  </defs>
+  <rect width="960" height="400" fill="#0e1822"/>
+
+  <rect x="30" y="50" width="250" height="300" rx="14" fill="#16222e" stroke="#2c3e50" stroke-width="2"/>
+  <text x="155" y="88" text-anchor="middle" fill="#e7ebf1" font-size="22" font-weight="700">PC</text>
+  <text x="155" y="112" text-anchor="middle" fill="#9aa4b4" font-size="15" font-family="Consolas, 'Courier New', monospace">arduino_comm.py</text>
+  <g fill="#c8d0db" font-size="15">
+    <text x="58" y="150">Blink test</text>
+    <text x="58" y="176">Clock on the LCD</text>
+    <text x="58" y="202">Write to the display</text>
+    <text x="58" y="228">Morse code</text>
+    <text x="58" y="254">Countdown timer</text>
+    <text x="58" y="280">Reaction game</text>
+    <text x="58" y="306">Diagnostics</text>
+  </g>
+
+  <line x1="292" y1="168" x2="470" y2="168" stroke="#43c6cd" stroke-width="3" marker-end="url(#toUno)"/>
+  <text x="381" y="154" text-anchor="middle" fill="#43c6cd" font-size="15" font-family="Consolas, 'Courier New', monospace">LCD:HELLO|WORLD</text>
+  <text x="381" y="204" text-anchor="middle" fill="#9aa4b4" font-size="14">USB serial, 9600 baud</text>
+  <line x1="470" y1="236" x2="292" y2="236" stroke="#f2b84b" stroke-width="3" marker-end="url(#toPc)"/>
+  <text x="381" y="262" text-anchor="middle" fill="#f2b84b" font-size="15" font-family="Consolas, 'Courier New', monospace">OK:LCD</text>
+
+  <rect x="482" y="100" width="200" height="200" rx="14" fill="#0b5f66" stroke="#43c6cd" stroke-width="2"/>
+  <text x="582" y="192" text-anchor="middle" fill="#e7ebf1" font-size="21" font-weight="700">Arduino Uno</text>
+  <text x="582" y="218" text-anchor="middle" fill="#cfeff1" font-size="15" font-family="Consolas, 'Courier New', monospace">arduino_main.ino</text>
+
+  <line x1="684" y1="140" x2="738" y2="98" stroke="#9aa4b4" stroke-width="2.5" marker-end="url(#out)"/>
+  <line x1="684" y1="200" x2="738" y2="200" stroke="#9aa4b4" stroke-width="2.5" marker-end="url(#out)"/>
+  <line x1="684" y1="260" x2="738" y2="302" stroke="#9aa4b4" stroke-width="2.5" marker-end="url(#out)"/>
+
+  <rect x="744" y="50" width="190" height="96" rx="12" fill="#16222e" stroke="#2c3e50" stroke-width="2"/>
+  <rect x="760" y="62" width="158" height="48" rx="4" fill="#9fd356"/>
+  <text x="772" y="82" fill="#1f3d0b" font-size="15" font-family="Consolas, 'Courier New', monospace">HELLO</text>
+  <text x="772" y="102" fill="#1f3d0b" font-size="15" font-family="Consolas, 'Courier New', monospace">WORLD</text>
+  <text x="839" y="134" text-anchor="middle" fill="#e7ebf1" font-size="15">Two-line LCD</text>
+
+  <rect x="744" y="166" width="190" height="68" rx="12" fill="#16222e" stroke="#2c3e50" stroke-width="2"/>
+  <circle cx="772" cy="200" r="9" fill="#ff5a5f"/>
+  <text x="792" y="196" fill="#e7ebf1" font-size="15">LED and buzzer</text>
+  <text x="792" y="216" fill="#9aa4b4" font-size="13">in series, pin D6</text>
+
+  <rect x="744" y="254" width="190" height="96" rx="12" fill="#16222e" stroke="#2c3e50" stroke-width="2"/>
+  <circle cx="772" cy="302" r="9" fill="#f2b84b"/>
+  <text x="792" y="298" fill="#e7ebf1" font-size="15">On-board LED</text>
+  <text x="792" y="318" fill="#9aa4b4" font-size="13">pin 13</text>
+</svg>

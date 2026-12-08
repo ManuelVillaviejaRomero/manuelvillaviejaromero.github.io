@@ -5,43 +5,89 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Manuel Villavieja Romero · Engineering portfolio</title>
   <meta name="description" content="Second-year MEng Aerospace Engineering student at the University of Bath: CFD, simulation, games and electronics projects.">
+  <meta name="theme-color" content="#0a0a0a">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&amp;display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#projects">Skip to projects</a>
+  <a class="skip-link" href="#top">Skip to content</a>
 
   <header class="site-header">
     <div class="wrap header-row">
       <a class="brand" href="#top">Manuel Villavieja Romero</a>
-      <nav aria-label="Sections">
+      <nav class="site-nav" aria-label="Sections">
         <a href="#projects">Projects</a>
         <a href="#coursework">Coursework</a>
         <a href="#skills">Skills</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
+        <a class="nav-cv" href="assets/cv.pdf">CV (PDF)</a>
       </nav>
     </div>
   </header>
 
   <main id="top">
-    <section class="hero wrap">
-      <p class="eyebrow">Aerospace engineering · University of Bath</p>
-      <h1>I build simulations, games and electronics.</h1>
-      <p class="lead">From Mach 3 CFD in Ansys Fluent to a planet generator that runs plate tectonics, a complete roguelite game and Arduino projects. I am a second-year MEng Aerospace Engineering student looking for a 12-month industrial placement in 2027–28.</p>
-      <div class="actions">
-        <a class="button primary" href="#projects">See my projects</a>
-        <a class="button" href="https://www.linkedin.com/in/manuel-villavieja-romero/">LinkedIn</a>
-        <a class="button" href="https://github.com/ManuelVillaviejaRomero">GitHub</a>
+    <section class="hero wrap" aria-labelledby="name">
+      <div class="hero-top">
+        <p class="hero-tag">[ 00 ]&nbsp;&nbsp;Aerospace engineering · University of Bath</p>
+        <p class="status">Open to placements · 2027–28</p>
+      </div>
+      <h1 id="name"><span>Manuel</span> <span>Villavieja Romero<span class="cursor" aria-hidden="true"></span></span></h1>
+      <div class="hero-row">
+        <p class="lead">From Mach 3 CFD in Ansys Fluent to a planet generator that runs plate tectonics, a complete roguelite game and Arduino projects. I am a second-year MEng Aerospace Engineering student looking for a 12-month industrial placement in 2027–28.</p>
+        <div class="actions">
+          <a class="button primary" href="#work">See my projects →</a>
+          <a class="button" href="assets/cv.pdf">Download CV</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected work: a strip of tiles that scrolls on its own. Each <li> is one tile.
+         To add a tile, put a copy of it in BOTH lists: the second list repeats the first so the loop has no gap. -->
+    <section id="work" class="section wrap" aria-labelledby="work-title">
+      <p class="label" aria-hidden="true"><span class="num">[ 01 ]</span><span class="prompt"><span class="ps">~$</span> ls selected-work/</span></p>
+      <input class="marquee-toggle" type="checkbox" id="marquee-pause" aria-label="Pause the moving strip of projects">
+      <div class="section-head">
+        <h2 id="work-title">Selected work</h2>
+        <label class="button marquee-pause" for="marquee-pause" aria-hidden="true"><span class="when-running"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3v10M11 3v10" stroke="currentColor" stroke-width="2.2"></path></svg>Pause</span><span class="when-paused"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3l8 5-8 5z" fill="currentColor"></path></svg>Play</span></label>
+      </div>
+      <div class="marquee">
+        <div class="marquee-viewport">
+          <div class="marquee-track">
+            <ul class="marquee-list">
+            <li><a class="tile" href="projects/missile-cfd.html"><img src="assets/img/missile-cfd.webp" width="640" height="360" loading="lazy" alt="Static pressure on a finned missile at Mach 3, highest at the nose"><span class="tile-meta"><span class="tile-name">Mach 3 missile CFD</span><span class="tile-tag">CFD</span></span></a></li>
+            <li><a class="tile" href="#shaft"><img src="assets/img/shaft-fea.webp" width="480" height="270" loading="lazy" alt="The snowmobile drive shaft modelled in Ansys Mechanical, with one of its keyways"><span class="tile-meta"><span class="tile-name">Snowmobile drive shaft</span><span class="tile-tag">FEA</span></span></a></li>
+            <li><a class="tile" href="projects/hollowpoint.html"><img src="assets/img/hollowpoint.webp" width="960" height="540" loading="lazy" alt="Hollowpoint gameplay: the player's ship fires at a pink neon enemy in a dark arena"><span class="tile-meta"><span class="tile-name">Hollowpoint</span><span class="tile-tag">Game</span></span></a></li>
+            <li><a class="tile" href="projects/worldgen.html"><img src="assets/img/worldgen.webp" width="960" height="540" loading="lazy" alt="Map of a simulated planet with its tectonic plate boundaries drawn in colour"><span class="tile-meta"><span class="tile-name">worldgen</span><span class="tile-tag">Simulation</span></span></a></li>
+            <li><a class="tile" href="projects/neurax.html"><img src="assets/img/neurax.webp" width="960" height="540" loading="lazy" alt="Neurax home screen with three game cards"><span class="tile-meta"><span class="tile-name">Neurax</span><span class="tile-tag">App</span></span></a></li>
+            <li><a class="tile" href="projects/arduino-lcd-serial.html"><img src="assets/img/arduino.svg" width="640" height="360" loading="lazy" alt="Illustration of a two-line LCD module showing text, with a red LED"><span class="tile-meta"><span class="tile-name">Arduino LCD and serial</span><span class="tile-tag">Electronics</span></span></a></li>
+            </ul>
+            <ul class="marquee-list" aria-hidden="true">
+            <li><a class="tile" href="projects/missile-cfd.html" tabindex="-1"><img src="assets/img/missile-cfd.webp" width="640" height="360" loading="lazy" alt="Static pressure on a finned missile at Mach 3, highest at the nose"><span class="tile-meta"><span class="tile-name">Mach 3 missile CFD</span><span class="tile-tag">CFD</span></span></a></li>
+            <li><a class="tile" href="#shaft" tabindex="-1"><img src="assets/img/shaft-fea.webp" width="480" height="270" loading="lazy" alt="The snowmobile drive shaft modelled in Ansys Mechanical, with one of its keyways"><span class="tile-meta"><span class="tile-name">Snowmobile drive shaft</span><span class="tile-tag">FEA</span></span></a></li>
+            <li><a class="tile" href="projects/hollowpoint.html" tabindex="-1"><img src="assets/img/hollowpoint.webp" width="960" height="540" loading="lazy" alt="Hollowpoint gameplay: the player's ship fires at a pink neon enemy in a dark arena"><span class="tile-meta"><span class="tile-name">Hollowpoint</span><span class="tile-tag">Game</span></span></a></li>
+            <li><a class="tile" href="projects/worldgen.html" tabindex="-1"><img src="assets/img/worldgen.webp" width="960" height="540" loading="lazy" alt="Map of a simulated planet with its tectonic plate boundaries drawn in colour"><span class="tile-meta"><span class="tile-name">worldgen</span><span class="tile-tag">Simulation</span></span></a></li>
+            <li><a class="tile" href="projects/neurax.html" tabindex="-1"><img src="assets/img/neurax.webp" width="960" height="540" loading="lazy" alt="Neurax home screen with three game cards"><span class="tile-meta"><span class="tile-name">Neurax</span><span class="tile-tag">App</span></span></a></li>
+            <li><a class="tile" href="projects/arduino-lcd-serial.html" tabindex="-1"><img src="assets/img/arduino.svg" width="640" height="360" loading="lazy" alt="Illustration of a two-line LCD module showing text, with a red LED"><span class="tile-meta"><span class="tile-name">Arduino LCD and serial</span><span class="tile-tag">Electronics</span></span></a></li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
     <section id="projects" class="section wrap" aria-labelledby="projects-title">
-      <h2 id="projects-title">Projects</h2>
+      <p class="label" aria-hidden="true"><span class="num">[ 02 ]</span><span class="prompt"><span class="ps">~$</span> ls projects/</span></p>
+      <div class="section-head">
+        <h2 id="projects-title">All projects</h2>
+      </div>
       <div class="grid">
 
         <!-- Each project is one <article> block, with its own page in projects/. Copy both to add a project. -->
         <article class="card">
+          <p class="card-bar"><span><span class="num">01</span>missile-cfd/</span><span>cfd</span></p>
           <img src="assets/img/missile-cfd.webp" width="640" height="360" loading="lazy"
                alt="Static pressure on a finned missile at Mach 3, highest at the nose">
           <div class="card-body">
@@ -49,13 +95,14 @@
             <p>External aerodynamics of a finned missile in Ansys Fluent: drag and surface pressure at Mach 3, checked against normal-shock theory. Getting there meant fixing a mesh that failed on 0.16 mm fin-tip edges.</p>
             <ul class="tags"><li>Ansys Fluent</li><li>Ansys Meshing</li><li>Compressible flow</li><li>k-ω SST</li></ul>
             <p class="links">
-              <a href="projects/missile-cfd.html">Project page</a>
+              <a href="projects/missile-cfd.html">Project page →</a>
               <a href="https://github.com/ManuelVillaviejaRomero/missile-cfd">Write-up</a>
             </p>
           </div>
         </article>
 
         <article class="card">
+          <p class="card-bar"><span><span class="num">02</span>hollowpoint/</span><span>game</span></p>
           <img src="assets/img/hollowpoint.webp" width="960" height="540" loading="lazy"
                alt="Hollowpoint gameplay: the player's ship fires at a pink neon enemy in a dark arena">
           <div class="card-body">
@@ -63,7 +110,7 @@
             <p>A complete twin-stick roguelite with 14 weapons, 13 enemy types and four bosses. Every visual is procedural geometry and every sound is synthesised in Python. It runs at about 59 fps on integrated graphics.</p>
             <ul class="tags"><li>Godot 4</li><li>GDScript</li><li>Python</li><li>numpy</li></ul>
             <p class="links">
-              <a href="projects/hollowpoint.html">Project page</a>
+              <a href="projects/hollowpoint.html">Project page →</a>
               <a href="https://github.com/ManuelVillaviejaRomero/hollowpoint/releases/latest">Download</a>
               <a href="https://github.com/ManuelVillaviejaRomero/hollowpoint">Code</a>
             </p>
@@ -71,6 +118,7 @@
         </article>
 
         <article class="card">
+          <p class="card-bar"><span><span class="num">03</span>worldgen/</span><span>simulation</span></p>
           <img src="assets/img/worldgen.webp" width="960" height="540" loading="lazy"
                alt="Map of a simulated planet with its tectonic plate boundaries drawn in colour">
           <div class="card-body">
@@ -78,13 +126,14 @@
             <p>A planet generator that simulates geography instead of drawing it. The surface is a Voronoi grid on a sphere, and plate tectonics (in beta) run on it as rules you can watch live.</p>
             <ul class="tags"><li>Python</li><li>numpy</li><li>SciPy</li><li>pygame</li></ul>
             <p class="links">
-              <a href="projects/worldgen.html">Project page</a>
+              <a href="projects/worldgen.html">Project page →</a>
               <a href="https://github.com/ManuelVillaviejaRomero/worldgen">Code</a>
             </p>
           </div>
         </article>
 
         <article class="card">
+          <p class="card-bar"><span><span class="num">04</span>neurax/</span><span>app</span></p>
           <img src="assets/img/neurax.webp" width="960" height="540" loading="lazy"
                alt="Neurax home screen with three game cards">
           <div class="card-body">
@@ -92,13 +141,14 @@
             <p>A desktop hub of short brain-training games. The first, multiple object tracking, has you follow highlighted targets as they blend in with distractors. It is packaged as a Windows app with Electron.</p>
             <ul class="tags"><li>React</li><li>TypeScript</li><li>Vite</li><li>Electron</li></ul>
             <p class="links">
-              <a href="projects/neurax.html">Project page</a>
+              <a href="projects/neurax.html">Project page →</a>
               <a href="https://github.com/ManuelVillaviejaRomero/neurax">Code</a>
             </p>
           </div>
         </article>
 
         <article class="card">
+          <p class="card-bar"><span><span class="num">05</span>arduino-lcd-serial/</span><span>electronics</span></p>
           <img src="assets/img/arduino.svg" width="640" height="360" loading="lazy"
                alt="Illustration of a two-line LCD module showing text, with a red LED">
           <div class="card-body">
@@ -106,13 +156,14 @@
             <p>An Arduino Uno drives an LCD, an LED and a buzzer, controlled from a Python menu over USB serial: Morse code, a reaction game, a countdown timer and a live clock.</p>
             <ul class="tags"><li>Arduino</li><li>C++</li><li>Python</li><li>pyserial</li></ul>
             <p class="links">
-              <a href="projects/arduino-lcd-serial.html">Project page</a>
+              <a href="projects/arduino-lcd-serial.html">Project page →</a>
               <a href="https://github.com/ManuelVillaviejaRomero/arduino-lcd-serial">Code</a>
             </p>
           </div>
         </article>
 
         <article class="card">
+          <p class="card-bar"><span><span class="num">06</span>python-mini-projects/</span><span>python</span></p>
           <img src="assets/img/python-mini-projects.webp" width="960" height="540" loading="lazy"
                alt="Screenshots of Pong, a maze game, blackjack and a double-pendulum simulation">
           <div class="card-body">
@@ -120,7 +171,7 @@
             <p>The small programs I learned Python with: Pong, a Pac-Man-style maze game, blackjack, a chaotic double-pendulum simulation, a stopwatch and a weather app.</p>
             <ul class="tags"><li>Python</li><li>tkinter</li><li>PyQt5</li></ul>
             <p class="links">
-              <a href="projects/python-mini-projects.html">Project page</a>
+              <a href="projects/python-mini-projects.html">Project page →</a>
               <a href="https://github.com/ManuelVillaviejaRomero/python-mini-projects">Code</a>
             </p>
           </div>
@@ -130,11 +181,14 @@
     </section>
 
     <section id="coursework" class="section wrap" aria-labelledby="coursework-title">
-      <h2 id="coursework-title">Coursework</h2>
+      <p class="label" aria-hidden="true"><span class="num">[ 03 ]</span><span class="prompt"><span class="ps">~$</span> ls coursework/</span></p>
+      <div class="section-head">
+        <h2 id="coursework-title">Coursework</h2>
+      </div>
       <p class="section-intro">Highlights from my degree. Assessed work stays private, so these are short summaries.</p>
       <div class="grid">
 
-        <article class="card">
+        <article class="card" id="shaft">
           <div class="card-body">
             <p class="meta">ME22007 · Pair project · 2026</p>
             <h3>Snowmobile drive shaft</h3>
@@ -187,7 +241,10 @@
     </section>
 
     <section id="skills" class="section wrap" aria-labelledby="skills-title">
-      <h2 id="skills-title">Skills</h2>
+      <p class="label" aria-hidden="true"><span class="num">[ 04 ]</span><span class="prompt"><span class="ps">~$</span> cat skills.txt</span></p>
+      <div class="section-head">
+        <h2 id="skills-title">Skills</h2>
+      </div>
       <div class="skills">
         <div>
           <h3>CAD and simulation</h3>
@@ -218,28 +275,72 @@
       </div>
     </section>
 
-    <section id="about" class="section wrap about" aria-labelledby="about-title">
-      <h2 id="about-title">About</h2>
-      <p>I am Manuel, a second-year MEng Aerospace Engineering student at the University of Bath, with a year in industry as part of the course. I am most interested in jet and rocket propulsion and in space exploration.</p>
-      <p>I am also a member of Team Bath Hydrobotics, where I designed the top and bottom caps of a float probe. Outside my degree I build simulations, games and electronics, and I use modern tools for it, including AI pair programming with Claude Code. Each project page says what it was built with.</p>
-      <p>I am a native Spanish speaker and fluent in English.</p>
+    <section id="about" class="section wrap" aria-labelledby="about-title">
+      <p class="label" aria-hidden="true"><span class="num">[ 05 ]</span><span class="prompt"><span class="ps">~$</span> cat about.txt</span></p>
+      <div class="section-head">
+        <h2 id="about-title">About</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>I am Manuel, a second-year MEng Aerospace Engineering student at the University of Bath, with a year in industry as part of the course. I am most interested in jet and rocket propulsion and in space exploration.</p>
+          <p>I am also a member of Team Bath Hydrobotics, where I designed the top and bottom caps of a float probe. Outside my degree I build simulations, games and electronics, and I use modern tools for it, including AI pair programming with Claude Code. Each project page says what it was built with.</p>
+          <p>I am a native Spanish speaker and fluent in English.</p>
+        </div>
+        <aside class="sysinfo" aria-label="Summary">
+          <p class="card-bar"><span class="window-dots" aria-hidden="true"><span></span><span></span><span></span></span>summary.txt</p>
+          <div class="sysinfo-body">
+            <p class="sysinfo-user">manuel@bath</p>
+            <p class="sysinfo-rule" aria-hidden="true">------------</p>
+            <dl>
+              <dt>degree</dt><dd>MEng Aerospace Engineering</dd>
+              <dt>uni</dt><dd>University of Bath</dd>
+              <dt>years</dt><dd>2025 to 2030, with a year in industry</dd>
+              <dt>seeking</dt><dd>12-month placement, 2027–28</dd>
+              <dt>sectors</dt><dd>Aerospace, space, defence, propulsion</dd>
+              <dt>interests</dt><dd>Jet and rocket propulsion, space exploration</dd>
+              <dt>speaks</dt><dd>Spanish (native), English (fluent)</dd>
+            </dl>
+            <div class="swatches" aria-hidden="true">
+              <span style="background: #0a0a0a; outline: 1px solid #2b2b2b; outline-offset: -1px"></span>
+              <span style="background: #2b2b2b"></span>
+              <span style="background: #4a4a4a"></span>
+              <span style="background: #a3a3a3"></span>
+              <span style="background: #f2f0ea"></span>
+              <span style="background: #ff6a13"></span>
+              <span style="background: #ffd21f"></span>
+            </div>
+          </div>
+        </aside>
+      </div>
     </section>
 
-    <section id="contact" class="section wrap contact" aria-labelledby="contact-title">
-      <h2 id="contact-title">Contact</h2>
-      <p>I am looking for a 12-month industrial placement in 2027–28, in aerospace, space, defence or propulsion.</p>
-      <div class="actions">
-        <a class="button primary" href="https://www.linkedin.com/in/manuel-villavieja-romero/">LinkedIn</a>
-        <a class="button" href="https://github.com/ManuelVillaviejaRomero">GitHub</a>
-        <!-- To add a CV, put the PDF in assets/ and remove the comment marks around this line:
-        <a class="button" href="assets/cv.pdf">CV (PDF)</a>
-        -->
+    <section id="contact" class="section wrap" aria-labelledby="contact-title">
+      <p class="label" aria-hidden="true"><span class="num">[ 06 ]</span><span class="prompt"><span class="ps">~$</span> cat contact.txt</span></p>
+      <div class="title-block">
+        <div class="tb-title">
+          <p class="tb-label">Title</p>
+          <h2 id="contact-title">Open to a 12-month placement in 2027–28</h2>
+        </div>
+        <div class="tb-actions">
+          <a class="button primary" href="assets/cv.pdf">Download CV (PDF)</a>
+          <a class="button" href="https://www.linkedin.com/in/manuel-villavieja-romero/">LinkedIn</a>
+          <a class="button" href="https://github.com/ManuelVillaviejaRomero">GitHub</a>
+        </div>
+        <dl class="tb-fields">
+          <div><dt>Drawn by</dt><dd>Manuel Villavieja Romero</dd></div>
+          <div><dt>Degree</dt><dd>MEng Aerospace Engineering, University of Bath</dd></div>
+          <div><dt>Sectors</dt><dd>Aerospace, space, defence, propulsion</dd></div>
+          <div><dt>Sheet</dt><dd>1 of 1</dd></div>
+        </dl>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap">© 2026 Manuel Villavieja Romero · <a href="https://www.linkedin.com/in/manuel-villavieja-romero/">LinkedIn</a> · <a href="https://github.com/ManuelVillaviejaRomero">GitHub</a></div>
+    <div class="wrap footer-row">
+      <span>© 2026 Manuel Villavieja Romero</span>
+      <span><a href="https://www.linkedin.com/in/manuel-villavieja-romero/">LinkedIn</a> · <a href="https://github.com/ManuelVillaviejaRomero">GitHub</a></span>
+    </div>
   </footer>
 </body>
 </html>

@@ -6,6 +6,10 @@
   <title>worldgen · Manuel Villavieja Romero</title>
   <meta name="description" content="worldgen, a planet generator that simulates geography on a Voronoi grid on the sphere, starting with plate tectonics.">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&amp;display=swap">
   <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
@@ -14,18 +18,20 @@
   <header class="site-header">
     <div class="wrap header-row">
       <a class="brand" href="../">Manuel Villavieja Romero</a>
-      <nav aria-label="Sections">
+      <nav class="site-nav" aria-label="Sections">
         <a href="../#projects">Projects</a>
         <a href="../#coursework">Coursework</a>
         <a href="../#skills">Skills</a>
         <a href="../#about">About</a>
         <a href="../#contact">Contact</a>
+        <a class="nav-cv" href="../assets/cv.pdf">CV (PDF)</a>
       </nav>
     </div>
   </header>
 
   <main id="main" class="wrap project">
     <p class="crumb"><a href="../#projects">← All projects</a></p>
+    <p class="label" aria-hidden="true"><span class="num">[ 03 ]</span><span class="prompt"><span class="ps">~$</span> cd projects/worldgen</span></p>
     <h1>worldgen</h1>
     <p class="lead">A planet generator that simulates geography instead of drawing it. The surface is a grid of cells on a sphere, and geological processes run on it as rules, starting with plate tectonics.</p>
     <ul class="tags"><li>Python</li><li>numpy</li><li>SciPy</li><li>pygame</li><li>Claude Code</li></ul>
@@ -111,7 +117,10 @@
   </main>
 
   <footer class="site-footer">
-    <div class="wrap">© 2026 Manuel Villavieja Romero · <a href="https://www.linkedin.com/in/manuel-villavieja-romero/">LinkedIn</a> · <a href="https://github.com/ManuelVillaviejaRomero">GitHub</a></div>
+    <div class="wrap footer-row">
+      <span>© 2026 Manuel Villavieja Romero</span>
+      <span><a href="https://www.linkedin.com/in/manuel-villavieja-romero/">LinkedIn</a> · <a href="https://github.com/ManuelVillaviejaRomero">GitHub</a></span>
+    </div>
   </footer>
 </body>
 </html>

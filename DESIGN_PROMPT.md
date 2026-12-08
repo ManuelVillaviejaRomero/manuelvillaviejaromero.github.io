@@ -17,14 +17,16 @@ defence or propulsion. The site is for recruiters and fellowship applications, s
 it should show my mindset and projects, not just repeat my CV.
 
 What is on the site now:
-- A home page with a hero, six project cards, coursework summaries, skills, about
-  and contact.
+- A home page with a hero, a Selected work strip that scrolls on its own, six
+  project cards, coursework summaries, skills, about and contact.
 - One page per project in projects/: Mach 3 missile CFD (Ansys Fluent), Hollowpoint
   (a roguelite game), worldgen (a planet generator with plate tectonics), Neurax
   (brain-training games), an Arduino LCD and serial project, and Python
   mini-projects.
-- Real screenshots and renders in assets/img/, and my CV in assets/cv.pdf. The CV
-  is not linked from the site yet.
+- Real screenshots and renders in assets/img/, and my CV in assets/cv.pdf, linked
+  from the header, the hero and the contact section.
+- The look: a black drawing sheet with terminal touches, in JetBrains Mono, with
+  yellow and orange accents.
 
 Rules:
 - Use only the facts already in the files. Do not invent achievements, numbers or
@@ -34,9 +36,8 @@ Rules:
 - No phone numbers or home address anywhere.
 - Projects I built with Claude Code must keep saying so.
 
-What I want from this chat: [the look and the changes you want, for example a new
-visual style, a CV button, or pages for the robot arm, FPV drone and Hydrobotics
-caps once you have photos].
+What I want from this chat: [the changes you want, for example pages for the robot
+arm, FPV drone and Hydrobotics caps once you have photos].
 
 When we are done, give me the complete files so I can put them in the repo.
 ```

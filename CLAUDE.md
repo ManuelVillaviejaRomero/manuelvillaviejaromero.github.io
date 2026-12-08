@@ -2,13 +2,28 @@
 
 Last updated: 8 December 2026
 
-Manuel Villavieja Romero's portfolio, a static site for GitHub Pages at
+Manuel Villavieja Romero's portfolio, a static site on GitHub Pages at
 https://manuelvillaviejaromero.github.io (repo `ManuelVillaviejaRomero/manuelvillaviejaromero.github.io`).
-The repo is **private** until Manuel says otherwise. Never make it public or turn on Pages without his clear go-ahead in chat.
+Manuel asked for it to go live on 8 December 2026, so the repo and the site are **public**. Every file
+and every commit in this repo is public: never commit phone numbers, a home address, unmarked
+coursework files or notes about other people.
 
-**Manuel designs and edits the site's pages himself, in a Design chat** (see `DESIGN_PROMPT.md`). Do not change the pages, styles or images unless he asks. Repo housekeeping (this file, the prompt, the CV file, the checker) is fine when he asks for it.
+Manuel works on the design with Claude in a Claude Code session in this folder (Claude Design became
+part of Claude on 1 Dec 2026). Change the look only when he asks. Push to `main` and Pages republishes
+the site in a minute or two.
 
 Manuel is a second-year MEng Aerospace Engineering student at the University of Bath (2025 to 2030, with a year in industry), looking for a 12-month industrial placement in 2027–28.
+
+## The look
+
+Manuel chose it on 8 December 2026: option A "Blueprint" from his Design canvas, with option B's
+"Terminal" font and touches. It is a black drawing sheet with terminal details.
+
+- Black base with a faint grid. Yellow (`#ffd21f`) is for actions and links, orange (`#ff6a13`) for annotations and numbering. Dark only, with no light theme.
+- JetBrains Mono for all text, loaded from Google Fonts.
+- Section labels such as `[ 02 ] ~$ ls projects/`, window bars on the project cards, a blinking cursor after his name, and the contact section laid out as a drawing title block.
+- Project pages number their sections (`[ 01 ]`) and figures (`FIG. 01`) with CSS counters, and draw orange crosshairs on the figure corners.
+- The hero headline is just his name. He did not like "I build simulations, games and electronics", so do not bring it back.
 
 ## How the site is built
 
@@ -16,16 +31,31 @@ Plain HTML and CSS, with no build step and no JavaScript.
 
 | Path | What it is |
 |---|---|
-| `index.html` | Home page: hero, project cards, coursework summaries, skills, about and contact |
+| `index.html` | Home page: hero, Selected work strip, all projects, coursework, skills, about and contact |
 | `projects/<name>.html` | One page per project, linked from its card |
-| `styles.css` | All the styling. Light and dark follow the visitor's system setting. Project-page styles are under "Project pages" |
-| `assets/img/` | Card images (16:9 WebP, 960×540 or 640×360) and one folder of images per project |
-| `assets/cv.pdf` | Web copy of the CV, with the phone numbers removed. Not linked from the site yet |
+| `templates/project.html` | A blank project page to copy. It is not linked, and `robots.txt` keeps it out of search results |
+| `styles.css` | All the styling, in sections that follow the page from top to bottom |
+| `assets/img/` | Card images (16:9 WebP) and one folder of images per project |
+| `assets/cv.pdf` | Web copy of the CV, with the phone numbers removed. Linked from the header, the hero and the contact block |
 | `tools/check_site.py` | Checks links, anchors, image sizes, alt text and the writing-style rules |
-| `DESIGN_PROMPT.md` | The prompt Manuel uses to start a Design chat about the site |
+| `robots.txt` | Keeps `templates/` and `tools/` out of search results |
+| `DESIGN_PROMPT.md` | An older prompt for starting a separate Design chat about the site |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
 
-The project pages link to each other in a loop, in this order: missile-cfd, hollowpoint, worldgen, neurax, arduino-lcd-serial, python-mini-projects, then back to missile-cfd. When you add a page, update the previous and next links of its neighbours.
+**Selected work** is a strip of tiles that scrolls sideways on its own, like a logo marquee (Manuel sent
+a screen recording of the effect he wanted). The track holds two identical lists and slides left by one
+list, so the loop has no gap. It pauses on hover, on keyboard focus and with its Pause button, which is
+a checkbox, so no JavaScript is needed. It stands still for visitors who ask for reduced motion. Tiles
+are greyscale until hovered, and in colour on touch screens.
+
+## Adding a project
+
+1. Copy `templates/project.html` to `projects/<repo-name>.html`. Fill in everything in square brackets and delete the comment at the top.
+2. Put its images in `assets/img/<repo-name>/` as WebP, and a 16:9 card image at `assets/img/<repo-name>.webp`. Every `<img>` needs `width` and `height` that match the file, and alt text.
+3. In `index.html`, copy one `<article class="card">` under All projects and give it the next number in its window bar.
+4. To feature it in Selected work, copy one `<li>` tile into **both** lists of the strip. The copy in the second list keeps `tabindex="-1"` on its link.
+5. Update the previous and next links of its neighbours. The project pages link in a loop, in this order: missile-cfd, hollowpoint, worldgen, neurax, arduino-lcd-serial, python-mini-projects, then back to missile-cfd. Their labels are numbered `[ 01 ]` to `[ 06 ]` in the same order.
+6. Run the checks below, then commit and push.
 
 ## Projects
 
@@ -38,7 +68,11 @@ The project pages link to each other in a loop, in this order: missile-cfd, holl
 | Arduino LCD and serial control | `projects/arduino-lcd-serial.html` | `arduino-lcd-serial` | `C:\Users\PC\arduino-lcd-serial` |
 | Python mini-projects | `projects/python-mini-projects.html` | `python-mini-projects` | `C:\Users\PC\python-mini-projects` |
 
-All the repos belong to `ManuelVillaviejaRomero` and are private for now.
+The project repos belong to `ManuelVillaviejaRomero`. On 8 December 2026 they were still private, so
+their Code links only work for Manuel until he makes them public.
+
+Selected work also has a tile for the snowmobile drive shaft (ME22007 coursework). It links to that
+card in Coursework (`#shaft`), not to a page of its own.
 
 These are on his CV but not on the site yet, because there are no photos: the 3D-printed robot arm (CAD in OneDrive, `RobotARM`), the 5-inch FPV drone and the Team Bath Hydrobotics float probe caps. Add pages for them when Manuel provides photos or CAD screenshots.
 
@@ -48,8 +82,8 @@ These are on his CV but not on the site yet, because there are no photos: the 3D
 - **Voice:** plain and concrete, with British spelling. No contractions, semicolons or em dashes. "We" for team work and "I" only for his own part. Numbers one to nine in words, and digits with units (214 N, 30 cm, 87%).
 - **Skills:** at the strength his CV states. For example, Autodesk Inventor is beginner level, so never write "extensive".
 - **AI credit:** projects built with Claude Code say so on their page and in their README.
-- **Coursework:** short summaries only, never reports, code or files. The Titan aerocapture card is hidden in an HTML comment until it has been marked (it was due on 11 Dec 2026). The Team Bath Racing Electric card is a hidden placeholder.
-- **Privacy:** no phone numbers or home address anywhere on the site.
+- **Coursework:** short summaries only, never reports, code or files. The Titan aerocapture card is hidden in an HTML comment until it has been marked (it was due on 11 Dec 2026). The Team Bath Racing Electric card is a hidden placeholder. HTML comments are visible in the page source, so never put anything private in them.
+- **Privacy:** no phone numbers or home address anywhere on the site or in the repo.
 
 ## How the images were made
 
@@ -59,13 +93,14 @@ These are on his CV but not on the site yet, because there are no photos: the 3D
 - **Python mini-projects:** window captures with the Win32 `PrintWindow` call. The tkinter windows are not DPI-aware at 150% scaling, so crop each capture to its top-left 1/1.5.
 - **Missile CFD:** Manuel's own Ansys screenshots, from `missile-cfd\images`.
 - **Arduino:** hand-written SVG diagrams, based on the notes at the top of the sketch.
+- **Shaft:** `assets/img/shaft-fea.webp` is cropped from Figure0001 of Manuel's own V1 Ansys report (`Escritorio\Project_shaft_design.mht` in OneDrive). The layout figures in the stage-gate PDF come from the module brief or were drawn by a script, so do not use them.
 - **CV:** the newest PDF export of his master CV with the phone-number line replaced by his email, using PyMuPDF (the Store Python 3.12 has it). Never edit the master CV itself.
 
 ## Before every commit
 
-1. Run `tools/check_site.py` with a Python that has Pillow (worldgen's venv works). Its "long sentence" warnings for tag lists and tables are false alarms.
-2. Preview with `python -m http.server 8123 --directory C:\Users\PC\portfolio` and look at every page you changed, at desktop and phone width.
-3. Commit with a clear message and push. The repo stays private.
+1. Run `tools/check_site.py` with a Python that has Pillow (worldgen's venv works). Set `PYTHONIOENCODING=utf-8` first, or the console crashes on the arrows. Its "long sentence" warnings for tag lists, navigation and tables are false alarms.
+2. Preview with `python -m http.server 8123 --bind 127.0.0.1 --directory C:\Users\PC\portfolio` and open http://127.0.0.1:8123 in Chrome. Look at every page you changed, at desktop and phone width.
+3. Commit with a clear message and push. Remember that the repo is public.
 
 ## Open question for Manuel
 

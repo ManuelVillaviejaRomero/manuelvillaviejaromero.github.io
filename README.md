@@ -14,8 +14,8 @@ Plain HTML and CSS, with no build step. To change it:
 To add a project, copy a card in `index.html` and one of the pages in `projects/`,
 then update the "previous" and "next" links at the bottom of the neighbouring pages.
 
-`CLAUDE.md` explains the whole site to Claude, and `UPDATE_PROMPT.md` is the prompt
-to paste into Claude Code when the site needs bringing up to date.
+`CLAUDE.md` explains the whole site to Claude, and `DESIGN_PROMPT.md` is the prompt
+to start a Design chat about the site.
 Run `python tools/check_site.py` before pushing.
 
 Push to `main` and GitHub Pages republishes the site within a minute or two.

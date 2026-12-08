@@ -6,6 +6,8 @@ Manuel Villavieja Romero's portfolio, a static site for GitHub Pages at
 https://manuelvillaviejaromero.github.io (repo `ManuelVillaviejaRomero/manuelvillaviejaromero.github.io`).
 The repo is **private** until Manuel says otherwise. Never make it public or turn on Pages without his clear go-ahead in chat.
 
+**Manuel designs and edits the site's pages himself, in a Design chat** (see `DESIGN_PROMPT.md`). Do not change the pages, styles or images unless he asks. Repo housekeeping (this file, the prompt, the CV file, the checker) is fine when he asks for it.
+
 Manuel is a second-year MEng Aerospace Engineering student at the University of Bath (2025 to 2030, with a year in industry), looking for a 12-month industrial placement in 2027–28.
 
 ## How the site is built
@@ -18,9 +20,9 @@ Plain HTML and CSS, with no build step and no JavaScript.
 | `projects/<name>.html` | One page per project, linked from its card |
 | `styles.css` | All the styling. Light and dark follow the visitor's system setting. Project-page styles are under "Project pages" |
 | `assets/img/` | Card images (16:9 WebP, 960×540 or 640×360) and one folder of images per project |
-| `assets/cv.pdf` | Web copy of the CV, with the phone numbers removed |
+| `assets/cv.pdf` | Web copy of the CV, with the phone numbers removed. Not linked from the site yet |
 | `tools/check_site.py` | Checks links, anchors, image sizes, alt text and the writing-style rules |
-| `UPDATE_PROMPT.md` | The prompt Manuel uses to bring the site up to date |
+| `DESIGN_PROMPT.md` | The prompt Manuel uses to start a Design chat about the site |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
 
 The project pages link to each other in a loop, in this order: missile-cfd, hollowpoint, worldgen, neurax, arduino-lcd-serial, python-mini-projects, then back to missile-cfd. When you add a page, update the previous and next links of its neighbours.

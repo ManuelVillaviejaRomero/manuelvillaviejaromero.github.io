@@ -343,7 +343,8 @@ figure.globe { max-width: 460px; margin-inline: auto; }
 
 /* About page */
 .site-nav a[aria-current="page"] { color: var(--yellow); }
-.about-page .about-grid { margin-top: 1.25rem; }
+.about-page .about-grid { margin-top: 1rem; }
+.about-page .about-text h2 { margin-top: 2.5rem; }
 .about-page .about-text p { color: var(--text); }
 .table-scroll { overflow-x: auto; }
 .spec.builds { max-width: none; min-width: 760px; }

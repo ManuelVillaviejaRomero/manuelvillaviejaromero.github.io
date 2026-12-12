@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snowmobile drive shaft · Manuel Villavieja Romero</title>
+  <meta name="description" content="The drive shaft of a prototype snowmobile, designed by a group of four at the University of Bath, from the first sketch to stress analysis in Ansys and a machining program.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../">Manuel Villavieja Romero</a>
+      <nav class="site-nav" aria-label="Sections">
+        <a href="../#projects">Projects</a>
+        <a href="../#coursework">Coursework</a>
+        <a href="../#skills">Skills</a>
+        <a href="../#about">About</a>
+        <a href="../#contact">Contact</a>
+        <a class="nav-cv" href="../assets/cv.pdf">CV (PDF)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap project">
+    <p class="crumb"><a href="../#projects">← All projects</a></p>
+    <p class="label" aria-hidden="true"><span class="num">[ 07 ]</span><span class="prompt"><span class="ps">~$</span> cd projects/snowmobile-shaft</span></p>
+    <h1>Snowmobile drive shaft</h1>
+    <p class="lead">The shaft that drives the track of a prototype snowmobile. It takes 20 kW from a toothed belt and passes it to two sprockets. We designed it in second year at the University of Bath, first in pairs and then as a group of four.</p>
+    <ul class="tags"><li>Ansys Mechanical</li><li>Autodesk Inventor</li><li>Autodesk Fusion</li><li>Granta EduPack</li><li>Excel</li></ul>
+
+    <figure>
+      <img src="../assets/img/snowmobile-shaft/stress.webp" width="1706" height="706"
+           alt="Stress contours on the shaft in Ansys, mostly blue, turning green, yellow and red along the edge of the long keyway">
+      <figcaption>The stress in the shaft, from my analysis in Ansys. It peaks at 56 MPa, at the edge of the long keyway.</figcaption>
+    </figure>
+
+    <div class="facts">
+      <div><strong>20 kW</strong><span>carried at 933 rpm</span></div>
+      <div><strong>47%</strong><span>less bending than the other layout</span></div>
+      <div><strong>12×</strong><span>the bearing life required</span></div>
+      <div><strong>33 min</strong><span>to machine, in simulation</span></div>
+    </div>
+
+    <section aria-labelledby="brief">
+      <h2 id="brief">The brief</h2>
+      <p>The snowmobile needed a shaft to drive its track. The shaft runs in two bearings, takes its power from a belt pulley and shares it between two sprockets. It is a one-off prototype, so we aimed for a low cost and used standard parts wherever we could.</p>
+      <figure class="narrow">
+        <img src="../assets/img/snowmobile-shaft/first-sketch.webp" width="1430" height="1040" loading="lazy"
+             alt="Freehand sketch of the shaft in its bearings, with the track around it and a belt running up to the motor">
+        <figcaption>My first sketch: the shaft, the track around it and the belt up to the motor.</figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="layout">
+      <h2 id="layout">Where to put the pulley</h2>
+      <p>The pulley could sit outside the bearings or between them. Each pair analysed one layout and checked the other pair's work. Ours had the pulley between the bearings, and the group chose it.</p>
+      <p>In that position the belt partly cancels the pull of the track instead of adding to it, so the shaft bends about half as much. The price is access, as one bearing has to come off to change the belt.</p>
+      <figure class="chart">
+        <div class="sheet">
+        <svg viewBox="0 0 600 330" role="img" aria-label="Line chart of the bending moment along the shaft. With the pulley outside the bearings it peaks at 124.7 newton metres. With the pulley between the bearings it peaks at 65.7 newton metres.">
+          <path class="ch-grid" d="M46 276H584"/><text class="ch-axis" x="38" y="280.5" text-anchor="end">0</text>
+          <path class="ch-grid" d="M46 190.3H584"/><text class="ch-axis" x="38" y="194.8" text-anchor="end">50</text>
+          <path class="ch-grid" d="M46 104.6H584"/><text class="ch-axis" x="38" y="109.1" text-anchor="end">100</text>
+          <text class="ch-axis" x="46" y="296" text-anchor="middle">0</text>
+          <text class="ch-axis" x="163" y="296" text-anchor="middle">100</text>
+          <text class="ch-axis" x="279.9" y="296" text-anchor="middle">200</text>
+          <text class="ch-axis" x="396.9" y="296" text-anchor="middle">300</text>
+          <text class="ch-axis" x="513.8" y="296" text-anchor="middle">400</text>
+          <text class="ch-axis" x="38" y="22" text-anchor="end">N m</text>
+          <text class="ch-axis" x="584" y="318" text-anchor="end">mm along the shaft</text>
+          <path class="ch-area" d="M46 276L57.7 265.4L69.4 254.8L81.1 244.3L92.8 233.7L104.5 223.1L116.2 224.3L127.9 225.4L139.6 226.3L151.3 227.1L163 227.7L174.7 228.2L186.3 228.5L198 228.7L209.7 228.6L221.4 228.5L233.1 228.1L244.8 227.6L256.5 226.9L268.2 226.1L279.9 225.1L291.6 224L303.3 222.8L315 221.5L326.7 220L338.4 218.5L350.1 216.8L361.8 215.1L373.5 213.3L385.2 211.4L396.9 209.4L408.6 207.4L420.3 205.4L432 203.3L443.7 201.1L455.3 198.9L467 195.3L478.7 189.6L490.4 182.2L502.1 173.3L513.8 163.4L525.5 182.2L537.2 200.9L548.9 219.7L560.6 238.5L572.3 257.2L584 276Z"/>
+          <path class="ch-other" d="M46 276L57.7 259.9L69.4 243.7L81.1 227.6L92.8 211.5L104.5 195.4L116.2 191.2L127.9 186.9L139.6 182.7L151.3 178.4L163 174L174.7 169.7L186.3 165.3L198 160.9L209.7 156.5L221.4 152.1L233.1 147.7L244.8 143.2L256.5 138.8L268.2 134.3L279.9 129.9L291.6 125.4L303.3 120.9L315 116.4L326.7 111.9L338.4 107.4L350.1 102.9L361.8 98.4L373.5 93.9L385.2 89.4L396.9 84.9L408.6 80.3L420.3 75.8L432 71.3L443.7 66.8L455.3 62.2L467 68.6L478.7 74.8L490.4 80.9L502.1 86.7L513.8 92.3L525.5 122.9L537.2 153.6L548.9 184.2L560.6 214.8L572.3 245.4L584 276"/>
+          <path class="ch-ours" d="M46 276L57.7 265.4L69.4 254.8L81.1 244.3L92.8 233.7L104.5 223.1L116.2 224.3L127.9 225.4L139.6 226.3L151.3 227.1L163 227.7L174.7 228.2L186.3 228.5L198 228.7L209.7 228.6L221.4 228.5L233.1 228.1L244.8 227.6L256.5 226.9L268.2 226.1L279.9 225.1L291.6 224L303.3 222.8L315 221.5L326.7 220L338.4 218.5L350.1 216.8L361.8 215.1L373.5 213.3L385.2 211.4L396.9 209.4L408.6 207.4L420.3 205.4L432 203.3L443.7 201.1L455.3 198.9L467 195.3L478.7 189.6L490.4 182.2L502.1 173.3L513.8 163.4L525.5 182.2L537.2 200.9L548.9 219.7L560.6 238.5L572.3 257.2L584 276"/>
+          <circle class="ch-dot other" cx="455.3" cy="62.2" r="5"/><circle class="ch-dot ours" cx="513.8" cy="163.4" r="5"/>
+          <text class="ch-value" x="467.3" y="42.2">124.7 N m</text><text class="ch-name" x="467.3" y="58.2">pulley outside</text>
+          <text class="ch-value" x="499.8" y="143.4" text-anchor="end">65.7 N m</text><text class="ch-name" x="499.8" y="159.4" text-anchor="end">pulley between</text>
+          <circle class="ch-hit" cx="104.5" cy="195.4" r="13"><title>Pulley outside the bearings, 50 mm along: 47.0 N m</title></circle>
+          <circle class="ch-hit" cx="279.9" cy="129.9" r="13"><title>Pulley outside the bearings, 200 mm along: 85.2 N m</title></circle>
+          <circle class="ch-hit" cx="455.3" cy="62.2" r="13"><title>Pulley outside the bearings, 350 mm along: 124.7 N m</title></circle>
+          <circle class="ch-hit" cx="513.8" cy="92.3" r="13"><title>Pulley outside the bearings, 400 mm along: 107.1 N m</title></circle>
+          <circle class="ch-hit" cx="104.5" cy="223.1" r="13"><title>Pulley between the bearings, 50 mm along: 30.8 N m</title></circle>
+          <circle class="ch-hit" cx="279.9" cy="225.1" r="13"><title>Pulley between the bearings, 200 mm along: 29.7 N m</title></circle>
+          <circle class="ch-hit" cx="455.3" cy="198.9" r="13"><title>Pulley between the bearings, 350 mm along: 45.0 N m</title></circle>
+          <circle class="ch-hit" cx="513.8" cy="163.4" r="13"><title>Pulley between the bearings, 400 mm along: 65.7 N m</title></circle>
+        </svg>
+        </div>
+        <figcaption>Bending moment along the shaft in the two layouts, under the same loads.</figcaption>
+      </figure>
+      <table class="spec">
+        <thead>
+          <tr><td></td><th scope="col">Pulley outside</th><th scope="col">Pulley between</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Largest bending moment</th><td>124.7 N m</td><td>65.7 N m</td></tr>
+          <tr><th scope="row">Load on the busier bearing</th><td>1,516 N</td><td>1,095 N</td></tr>
+          <tr><th scope="row">Life of that bearing</th><td>24,300 hours</td><td>64,500 hours</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="sizing">
+      <h2 id="sizing">Sizing the shaft</h2>
+      <p>The bushes that hold the sprockets and the pulley fixed the diameter at 40 mm. A stronger steel would not have made the shaft any smaller, so we looked for the cheapest one that was strong enough. That was normalised AISI 1020, at about £6 of bar.</p>
+      <figure class="drawing">
+        <div class="sheet">
+        <svg viewBox="0 0 1080 284" role="img" aria-label="Side view of the drive shaft, to scale. It is 484 mm long and 40 mm in diameter, stepping down to 35 mm at the bearing at each end. It has a short keyway for one track sprocket and a long keyway shared by the other sprocket and the belt pulley.">
+          <path class="dw-body" d="M56 117L62.8 117L62.8 119L66 119L66 117L94 117L94 112L144.3 112L144.3 114.5L148 114.5L148 112L743.3 112L743.3 114.5L747 114.5L747 112L932 112L932 114.5L935.7 114.5L935.7 112L986 112L986 117L1014 117L1014 119L1017.2 119L1017.2 117L1024 117L1024 187L1017.2 187L1017.2 185L1014 185L1014 187L986 187L986 192L935.7 192L935.7 189.5L932 189.5L932 192L747 192L747 189.5L743.3 189.5L743.3 192L148 192L148 189.5L144.3 189.5L144.3 192L94 192L94 187L66 187L66 185L62.8 185L62.8 187L56 187Z"/>
+          <path class="dw-edge" d="M62.8 117V187M66 117V187M94 112V192M144.3 112V192M148 112V192M743.3 112V192M747 112V192M932 112V192M935.7 112V192M986 112V192M1014 117V187M1017.2 117V187"/>
+          <rect class="dw-slot" x="156" y="140" width="56" height="24" rx="12"/>
+          <rect class="dw-slot" x="756" y="140" width="166" height="24" rx="12"/>
+          <path class="dw-centre" d="M34 152H1046"/>
+          <path class="dw-leader" d="M80 70V112"/>
+          <text class="dw-tag" x="80" y="60">bearing</text>
+          <path class="dw-leader" d="M180 70V107"/>
+          <text class="dw-tag" x="180" y="60">track sprocket</text>
+          <path class="dw-leader" d="M780 70V107"/>
+          <text class="dw-tag" x="780" y="60">track sprocket</text>
+          <path class="dw-leader" d="M880 44V107"/>
+          <text class="dw-tag" x="880" y="34">belt pulley</text>
+          <path class="dw-leader" d="M1000 70V112"/>
+          <text class="dw-tag" x="1000" y="60">bearing</text>
+          <path class="dw-ext" d="M156 198V230M212 198V230"/><path class="dw-dim" d="M156 224H212M152 228L160 220M208 228L216 220"/><text class="dw-num" x="184" y="228.5">28</text>
+          <path class="dw-ext" d="M756 198V230M922 198V230"/><path class="dw-dim" d="M756 224H922M752 228L760 220M918 228L926 220"/><text class="dw-num" x="839" y="228.5">83</text>
+          <path class="dw-ext" d="M56 198V268M1024 198V268"/><path class="dw-dim" d="M56 262H1024M52 266L60 258M1020 266L1028 258"/><text class="dw-num" x="540" y="266.5">484</text>
+          <path class="dw-dim" d="M456 112V192M452 116L460 108M452 196L460 188"/>
+          <text class="dw-num" x="482" y="138">⌀40</text>
+          <text class="dw-num" x="80" y="230">⌀35</text>
+          <text class="dw-num" x="1000" y="230">⌀35</text>
+        </svg>
+        </div>
+        <figcaption>The finished shaft to scale, in millimetres. The two slots are the keyways.</figcaption>
+      </figure>
+      <p>The hardest-working point is the keyway under the pulley. Its stress is 105.9 MPa in our calculations, just inside our limit of 108 MPa, which already includes a design factor of 2.87. The safety factor for fatigue is 3.26, against the 1.5 we needed.</p>
+      <p>I did the hand calculations for the drive, the bending and torque, the bearing life and the stiffness. We then checked every result with a spreadsheet.</p>
+    </section>
+
+    <section aria-labelledby="ansys">
+      <h2 id="ansys">Checking it in Ansys</h2>
+      <p>I then ran a static analysis in Ansys Mechanical, with a much finer mesh around the keyways. The highest stress came out in the long keyway, the same one our calculations pointed to.</p>
+      <figure>
+        <img src="../assets/img/snowmobile-shaft/loads.webp" width="1706" height="706" loading="lazy"
+             alt="The shaft in Ansys with the loaded faces in red, at the sprockets and the pulley, and the bearing supports in purple">
+        <figcaption>The loads and supports. The sprockets and the pulley push on the red faces, and the bearings hold the purple ones.</figcaption>
+      </figure>
+      <div class="gallery">
+        <figure>
+          <img src="../assets/img/snowmobile-shaft/mesh-shaft.webp" width="1706" height="706" loading="lazy" alt="The whole shaft covered in a fine triangular mesh">
+          <figcaption>The mesh on the whole shaft.</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/img/snowmobile-shaft/mesh-keyway.webp" width="1706" height="706" loading="lazy" alt="Close-up of the mesh, much finer around the long keyway">
+          <figcaption>Finer elements around the long keyway.</figcaption>
+        </figure>
+      </div>
+      <p>Two results did not match our calculations at first. The peak stress was only 56 MPa, because the mesh was still too coarse for the 1 mm fillets in the keyway, so we treated it as a lower bound and kept the calculated value.</p>
+      <p>The bearing loads were about 10% too high, because Ansys was holding the bearing seats rigid, as if the shaft were clamped. A beam model with clamped ends then matched to within 1%.</p>
+    </section>
+
+    <section aria-labelledby="making">
+      <h2 id="making">Making it</h2>
+      <p>We programmed the machining in Autodesk Fusion. It takes 13 operations and six tools, starting from a 45 mm bar. The lathe cuts the profile and the grooves, and a powered tool then mills both keyways in the same set-up. In simulation the whole cycle takes 33 minutes.</p>
+      <figure class="narrow clip">
+        <video autoplay muted loop playsinline controls preload="metadata" width="960" height="640" poster="../assets/img/snowmobile-shaft/cnc-simulation.webp" aria-label="Simulation of a lathe cutting the shaft, then a milling tool cutting its two keyways">
+          <source src="../assets/img/snowmobile-shaft/cnc-simulation.mp4" type="video/mp4">
+        </video>
+        <img class="clip-still" src="../assets/img/snowmobile-shaft/cnc-simulation.webp" width="960" height="640" alt="A milling tool cutting the long keyway in the shaft, in a machining simulation">
+        <figcaption>The machining simulation in Autodesk Fusion, sped up.</figcaption>
+      </figure>
+      <p>The bearing seats would be ground afterwards, as they need a finer finish than turning can give.</p>
+    </section>
+
+    <section aria-labelledby="next">
+      <h2 id="next">Next steps</h2>
+      <ul class="list">
+        <li>Refine the mesh at the keyway fillets, as the shaft works at 98% of its limit.</li>
+        <li>Fit hardened sleeves where the seals run, as this steel is too soft for them.</li>
+        <li>Start from a thinner bar, as a quarter of the metal is cut away.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="built">
+      <h2 id="built">How we built it</h2>
+      <p>This was coursework for ME22007, our second-year design module. We used Ansys Mechanical, Autodesk Inventor, Autodesk Fusion, Granta EduPack and Excel.</p>
+      <p>We used Claude, an AI assistant, for guidance, checking and drafting, and to write the scripts for the charts in our report. The engineering decisions were ours. The drawing and the chart on this page were made for this site from our results.</p>
+    </section>
+
+    <nav class="pager" aria-label="More projects">
+      <a href="python-mini-projects.html">← Python mini-projects</a>
+      <a href="missile-cfd.html">Mach 3 missile CFD →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>© 2026 Manuel Villavieja Romero</span>
+      <span><a href="https://www.linkedin.com/in/manuel-villavieja-romero/">LinkedIn</a> · <a href="https://github.com/ManuelVillaviejaRomero">GitHub</a></span>
+    </div>
+  </footer>
+</body>
+</html>

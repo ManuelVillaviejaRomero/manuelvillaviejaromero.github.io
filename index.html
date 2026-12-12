@@ -59,7 +59,7 @@
           <div class="marquee-track">
             <ul class="marquee-list">
             <li><a class="tile" href="projects/missile-cfd.html"><img src="assets/img/missile-cfd.webp" width="640" height="360" loading="lazy" alt="Static pressure on a finned missile at Mach 3, highest at the nose"><span class="tile-meta"><span class="tile-name">Mach 3 missile CFD</span><span class="tile-tag">CFD</span></span></a></li>
-            <li><a class="tile" href="#shaft"><img src="assets/img/shaft-fea.webp" width="480" height="270" loading="lazy" alt="The snowmobile drive shaft modelled in Ansys Mechanical, with one of its keyways"><span class="tile-meta"><span class="tile-name">Snowmobile drive shaft</span><span class="tile-tag">FEA</span></span></a></li>
+            <li><a class="tile" href="projects/snowmobile-shaft.html"><img src="assets/img/snowmobile-shaft.webp" width="1024" height="576" loading="lazy" alt="Stress contours on the snowmobile drive shaft in Ansys, highest along the long keyway"><span class="tile-meta"><span class="tile-name">Snowmobile drive shaft</span><span class="tile-tag">FEA</span></span></a></li>
             <li><a class="tile" href="projects/hollowpoint.html"><img src="assets/img/hollowpoint.webp" width="960" height="540" loading="lazy" alt="Hollowpoint gameplay: the player's ship fires at a pink neon enemy in a dark arena"><span class="tile-meta"><span class="tile-name">Hollowpoint</span><span class="tile-tag">Game</span></span></a></li>
             <li><a class="tile" href="projects/worldgen.html"><img src="assets/img/worldgen.webp" width="960" height="540" loading="lazy" alt="Map of a simulated planet with its tectonic plate boundaries drawn in colour"><span class="tile-meta"><span class="tile-name">worldgen</span><span class="tile-tag">Simulation</span></span></a></li>
             <li><a class="tile" href="projects/neurax.html"><img src="assets/img/neurax.webp" width="960" height="540" loading="lazy" alt="Neurax home screen with three game cards"><span class="tile-meta"><span class="tile-name">Neurax</span><span class="tile-tag">App</span></span></a></li>
@@ -67,7 +67,7 @@
             </ul>
             <ul class="marquee-list" aria-hidden="true">
             <li><a class="tile" href="projects/missile-cfd.html" tabindex="-1"><img src="assets/img/missile-cfd.webp" width="640" height="360" loading="lazy" alt="Static pressure on a finned missile at Mach 3, highest at the nose"><span class="tile-meta"><span class="tile-name">Mach 3 missile CFD</span><span class="tile-tag">CFD</span></span></a></li>
-            <li><a class="tile" href="#shaft" tabindex="-1"><img src="assets/img/shaft-fea.webp" width="480" height="270" loading="lazy" alt="The snowmobile drive shaft modelled in Ansys Mechanical, with one of its keyways"><span class="tile-meta"><span class="tile-name">Snowmobile drive shaft</span><span class="tile-tag">FEA</span></span></a></li>
+            <li><a class="tile" href="projects/snowmobile-shaft.html" tabindex="-1"><img src="assets/img/snowmobile-shaft.webp" width="1024" height="576" loading="lazy" alt="Stress contours on the snowmobile drive shaft in Ansys, highest along the long keyway"><span class="tile-meta"><span class="tile-name">Snowmobile drive shaft</span><span class="tile-tag">FEA</span></span></a></li>
             <li><a class="tile" href="projects/hollowpoint.html" tabindex="-1"><img src="assets/img/hollowpoint.webp" width="960" height="540" loading="lazy" alt="Hollowpoint gameplay: the player's ship fires at a pink neon enemy in a dark arena"><span class="tile-meta"><span class="tile-name">Hollowpoint</span><span class="tile-tag">Game</span></span></a></li>
             <li><a class="tile" href="projects/worldgen.html" tabindex="-1"><img src="assets/img/worldgen.webp" width="960" height="540" loading="lazy" alt="Map of a simulated planet with its tectonic plate boundaries drawn in colour"><span class="tile-meta"><span class="tile-name">worldgen</span><span class="tile-tag">Simulation</span></span></a></li>
             <li><a class="tile" href="projects/neurax.html" tabindex="-1"><img src="assets/img/neurax.webp" width="960" height="540" loading="lazy" alt="Neurax home screen with three game cards"><span class="tile-meta"><span class="tile-name">Neurax</span><span class="tile-tag">App</span></span></a></li>
@@ -78,8 +78,80 @@
       </div>
     </section>
 
+    <section id="snowmobile" class="section wrap" aria-labelledby="snowmobile-title">
+      <p class="label" aria-hidden="true"><span class="num">[ 02 ]</span><span class="prompt"><span class="ps">~$</span> cd projects/snowmobile-shaft</span></p>
+      <div class="section-head">
+        <h2 id="snowmobile-title">Snowmobile drive shaft</h2>
+        <a class="button primary" href="projects/snowmobile-shaft.html">Full project →</a>
+      </div>
+      <div class="feature">
+        <div class="feature-text">
+          <p>The shaft that drives the track of a prototype snowmobile, taking 20 kW from a toothed belt to two sprockets. We designed it in second year, first in pairs and then as a group of four, from a sketch to a finished machining program.</p>
+          <p>My part was the drive, bearing and stiffness calculations, and the stress analysis in Ansys.</p>
+          <dl class="stats">
+            <div><dt>carried to the track</dt><dd>20 kW</dd></div>
+            <div><dt>less bending than the other layout</dt><dd>47%</dd></div>
+            <div><dt>the bearing life required</dt><dd>12×</dd></div>
+            <div><dt>to machine, in simulation</dt><dd>33 min</dd></div>
+          </dl>
+        </div>
+        <figure class="marks">
+          <img src="assets/img/snowmobile-shaft/stress.webp" width="1706" height="706" loading="lazy"
+               alt="Stress contours on the shaft in Ansys, turning from blue to red along the edge of the long keyway">
+          <figcaption>The stress in the shaft, highest at the edge of the long keyway.</figcaption>
+        </figure>
+      </div>
+      <figure class="drawing marks">
+        <div class="sheet">
+        <svg viewBox="0 0 1080 284" role="img" aria-label="Side view of the drive shaft, to scale. It is 484 mm long and 40 mm in diameter, stepping down to 35 mm at the bearing at each end. It has a short keyway for one track sprocket and a long keyway shared by the other sprocket and the belt pulley.">
+          <path class="dw-body" d="M56 117L62.8 117L62.8 119L66 119L66 117L94 117L94 112L144.3 112L144.3 114.5L148 114.5L148 112L743.3 112L743.3 114.5L747 114.5L747 112L932 112L932 114.5L935.7 114.5L935.7 112L986 112L986 117L1014 117L1014 119L1017.2 119L1017.2 117L1024 117L1024 187L1017.2 187L1017.2 185L1014 185L1014 187L986 187L986 192L935.7 192L935.7 189.5L932 189.5L932 192L747 192L747 189.5L743.3 189.5L743.3 192L148 192L148 189.5L144.3 189.5L144.3 192L94 192L94 187L66 187L66 185L62.8 185L62.8 187L56 187Z"/>
+          <path class="dw-edge" d="M62.8 117V187M66 117V187M94 112V192M144.3 112V192M148 112V192M743.3 112V192M747 112V192M932 112V192M935.7 112V192M986 112V192M1014 117V187M1017.2 117V187"/>
+          <rect class="dw-slot" x="156" y="140" width="56" height="24" rx="12"/>
+          <rect class="dw-slot" x="756" y="140" width="166" height="24" rx="12"/>
+          <path class="dw-centre" d="M34 152H1046"/>
+          <path class="dw-leader" d="M80 70V112"/>
+          <text class="dw-tag" x="80" y="60">bearing</text>
+          <path class="dw-leader" d="M180 70V107"/>
+          <text class="dw-tag" x="180" y="60">track sprocket</text>
+          <path class="dw-leader" d="M780 70V107"/>
+          <text class="dw-tag" x="780" y="60">track sprocket</text>
+          <path class="dw-leader" d="M880 44V107"/>
+          <text class="dw-tag" x="880" y="34">belt pulley</text>
+          <path class="dw-leader" d="M1000 70V112"/>
+          <text class="dw-tag" x="1000" y="60">bearing</text>
+          <path class="dw-ext" d="M156 198V230M212 198V230"/><path class="dw-dim" d="M156 224H212M152 228L160 220M208 228L216 220"/><text class="dw-num" x="184" y="228.5">28</text>
+          <path class="dw-ext" d="M756 198V230M922 198V230"/><path class="dw-dim" d="M756 224H922M752 228L760 220M918 228L926 220"/><text class="dw-num" x="839" y="228.5">83</text>
+          <path class="dw-ext" d="M56 198V268M1024 198V268"/><path class="dw-dim" d="M56 262H1024M52 266L60 258M1020 266L1028 258"/><text class="dw-num" x="540" y="266.5">484</text>
+          <path class="dw-dim" d="M456 112V192M452 116L460 108M452 196L460 188"/>
+          <text class="dw-num" x="482" y="138">⌀40</text>
+          <text class="dw-num" x="80" y="230">⌀35</text>
+          <text class="dw-num" x="1000" y="230">⌀35</text>
+        </svg>
+        </div>
+        <figcaption>The finished shaft to scale, in millimetres.</figcaption>
+      </figure>
+      <div class="shots">
+        <figure>
+          <img src="assets/img/snowmobile-shaft/first-sketch.webp" width="1430" height="1040" loading="lazy"
+               alt="Freehand sketch of the shaft in its bearings, with the track around it and a belt running up to the motor">
+          <figcaption>My first sketch of the layout.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/snowmobile-shaft/mesh-keyway.webp" width="1706" height="706" loading="lazy" alt="Close-up of the mesh, much finer around the long keyway">
+          <figcaption>The mesh around a keyway.</figcaption>
+        </figure>
+        <figure class="clip">
+        <video autoplay muted loop playsinline controls preload="metadata" width="960" height="640" poster="assets/img/snowmobile-shaft/cnc-simulation.webp" aria-label="Simulation of a lathe cutting the shaft, then a milling tool cutting its two keyways">
+          <source src="assets/img/snowmobile-shaft/cnc-simulation.mp4" type="video/mp4">
+        </video>
+        <img class="clip-still" src="assets/img/snowmobile-shaft/cnc-simulation.webp" width="960" height="640" alt="A milling tool cutting the long keyway in the shaft, in a machining simulation">
+          <figcaption>Machining the shaft, in simulation.</figcaption>
+        </figure>
+      </div>
+    </section>
+
     <section id="projects" class="section wrap" aria-labelledby="projects-title">
-      <p class="label" aria-hidden="true"><span class="num">[ 02 ]</span><span class="prompt"><span class="ps">~$</span> ls projects/</span></p>
+      <p class="label" aria-hidden="true"><span class="num">[ 03 ]</span><span class="prompt"><span class="ps">~$</span> ls projects/</span></p>
       <div class="section-head">
         <h2 id="projects-title">All projects</h2>
       </div>
@@ -177,25 +249,30 @@
           </div>
         </article>
 
+        <article class="card">
+          <p class="card-bar"><span><span class="num">07</span>snowmobile-shaft/</span><span>design</span></p>
+          <img src="assets/img/snowmobile-shaft.webp" width="1024" height="576" loading="lazy"
+               alt="Stress contours on the snowmobile drive shaft in Ansys, highest along the long keyway">
+          <div class="card-body">
+            <h3>Snowmobile drive shaft</h3>
+            <p>The shaft that drives the track of a prototype snowmobile, designed in a group of four. I did the drive, bearing and stiffness calculations, and the stress analysis in Ansys.</p>
+            <ul class="tags"><li>Ansys Mechanical</li><li>Autodesk Inventor</li><li>Autodesk Fusion</li></ul>
+            <p class="links">
+              <a href="projects/snowmobile-shaft.html">Project page →</a>
+            </p>
+          </div>
+        </article>
+
       </div>
     </section>
 
     <section id="coursework" class="section wrap" aria-labelledby="coursework-title">
-      <p class="label" aria-hidden="true"><span class="num">[ 03 ]</span><span class="prompt"><span class="ps">~$</span> ls coursework/</span></p>
+      <p class="label" aria-hidden="true"><span class="num">[ 04 ]</span><span class="prompt"><span class="ps">~$</span> ls coursework/</span></p>
       <div class="section-head">
         <h2 id="coursework-title">Coursework</h2>
       </div>
-      <p class="section-intro">Highlights from my degree. Assessed work stays private, so these are short summaries.</p>
+      <p class="section-intro">More work from my degree, as short summaries.</p>
       <div class="grid">
-
-        <article class="card" id="shaft">
-          <div class="card-body">
-            <p class="meta">ME22007 · Pair project · 2026</p>
-            <h3>Snowmobile drive shaft</h3>
-            <p>In a pair, we designed a shaft that takes drive from a belt pulley and splits it between two sprockets, covering bearing loads, keyways, Taper-Lock hubs and material selection. I ran a static FEA in Ansys Mechanical, which matched a beam model to within 1% and located the peak stress at a keyway.</p>
-            <ul class="tags"><li>Ansys Mechanical</li><li>Autodesk Inventor</li><li>Excel</li></ul>
-          </div>
-        </article>
 
         <article class="card">
           <div class="card-body">
@@ -215,17 +292,6 @@
           </div>
         </article>
 
-        <!-- Hidden until it is marked (due 11 Dec 2026). To show it, delete this line and the closing comment line below the card.
-        <article class="card">
-          <div class="card-body">
-            <p class="meta">ME22011 · Group project · 2026</p>
-            <h3>Aerocapture at Titan</h3>
-            <p>A 3D trajectory simulation of a spacecraft using Titan's atmosphere to slow down into orbit, including the moon's rotation and aerodynamic lift, solved numerically in Python.</p>
-            <ul class="tags"><li>Python</li><li>numpy</li><li>Numerical methods</li><li>Orbital mechanics</li></ul>
-          </div>
-        </article>
-        -->
-
         <!-- Team Bath Racing Electric: once the team says what you can show, fill this in and delete this line and the closing comment line.
         <article class="card">
           <div class="card-body">
@@ -241,7 +307,7 @@
     </section>
 
     <section id="skills" class="section wrap" aria-labelledby="skills-title">
-      <p class="label" aria-hidden="true"><span class="num">[ 04 ]</span><span class="prompt"><span class="ps">~$</span> cat skills.txt</span></p>
+      <p class="label" aria-hidden="true"><span class="num">[ 05 ]</span><span class="prompt"><span class="ps">~$</span> cat skills.txt</span></p>
       <div class="section-head">
         <h2 id="skills-title">Skills</h2>
       </div>
@@ -276,7 +342,7 @@
     </section>
 
     <section id="about" class="section wrap" aria-labelledby="about-title">
-      <p class="label" aria-hidden="true"><span class="num">[ 05 ]</span><span class="prompt"><span class="ps">~$</span> cat about.txt</span></p>
+      <p class="label" aria-hidden="true"><span class="num">[ 06 ]</span><span class="prompt"><span class="ps">~$</span> cat about.txt</span></p>
       <div class="section-head">
         <h2 id="about-title">About</h2>
       </div>
@@ -315,7 +381,7 @@
     </section>
 
     <section id="contact" class="section wrap" aria-labelledby="contact-title">
-      <p class="label" aria-hidden="true"><span class="num">[ 06 ]</span><span class="prompt"><span class="ps">~$</span> cat contact.txt</span></p>
+      <p class="label" aria-hidden="true"><span class="num">[ 07 ]</span><span class="prompt"><span class="ps">~$</span> cat contact.txt</span></p>
       <div class="title-block">
         <div class="tb-title">
           <p class="tb-label">Title</p>

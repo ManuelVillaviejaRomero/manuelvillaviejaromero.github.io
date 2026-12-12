@@ -1,6 +1,6 @@
 # Portfolio site: context for Claude
 
-Last updated: 8 December 2026
+Last updated: 10 December 2026
 
 Manuel Villavieja Romero's portfolio, a static site on GitHub Pages at
 https://manuelvillaviejaromero.github.io (repo `ManuelVillaviejaRomero/manuelvillaviejaromero.github.io`).
@@ -31,7 +31,7 @@ Plain HTML and CSS, with no build step and no JavaScript.
 
 | Path | What it is |
 |---|---|
-| `index.html` | Home page: hero, Selected work strip, all projects, coursework, skills, about and contact |
+| `index.html` | Home page: hero, Selected work strip, the snowmobile section, all projects, coursework, skills, about and contact |
 | `projects/<name>.html` | One page per project, linked from its card |
 | `templates/project.html` | A blank project page to copy. It is not linked, and `robots.txt` keeps it out of search results |
 | `styles.css` | All the styling, in sections that follow the page from top to bottom |
@@ -48,13 +48,22 @@ list, so the loop has no gap. It pauses on hover, on keyboard focus and with its
 a checkbox, so no JavaScript is needed. It stands still for visitors who ask for reduced motion. Tiles
 are greyscale until hovered, and in colour on touch screens.
 
+**The snowmobile section** (`#snowmobile`) shows how a project can have its own section on the home page:
+text and key numbers (`.feature` and `.stats`), a line drawing, then three pictures (`.shots`).
+
+**Drawings and charts** are inline SVG inside a `<div class="sheet">`, so they use the site's font and
+colours through the `dw-` and `ch-` classes. Wide ones scroll sideways inside their frame on a phone.
+
+**Clips** are short silent MP4 files in a `<figure class="clip">`. Each is followed by a still picture with
+the class `clip-still`, which replaces it for visitors who ask for reduced motion.
+
 ## Adding a project
 
 1. Copy `templates/project.html` to `projects/<repo-name>.html`. Fill in everything in square brackets and delete the comment at the top.
 2. Put its images in `assets/img/<repo-name>/` as WebP, and a 16:9 card image at `assets/img/<repo-name>.webp`. Every `<img>` needs `width` and `height` that match the file, and alt text.
 3. In `index.html`, copy one `<article class="card">` under All projects and give it the next number in its window bar.
 4. To feature it in Selected work, copy one `<li>` tile into **both** lists of the strip. The copy in the second list keeps `tabindex="-1"` on its link.
-5. Update the previous and next links of its neighbours. The project pages link in a loop, in this order: missile-cfd, hollowpoint, worldgen, neurax, arduino-lcd-serial, python-mini-projects, then back to missile-cfd. Their labels are numbered `[ 01 ]` to `[ 06 ]` in the same order.
+5. Update the previous and next links of its neighbours. The project pages link in a loop, in this order: missile-cfd, hollowpoint, worldgen, neurax, arduino-lcd-serial, python-mini-projects, snowmobile-shaft, then back to missile-cfd. Their labels are numbered `[ 01 ]` to `[ 07 ]` in the same order.
 6. Run the checks below, then commit and push.
 
 ## Projects
@@ -67,12 +76,12 @@ are greyscale until hovered, and in colour on touch screens.
 | Neurax | `projects/neurax.html` | `neurax` | `C:\Users\PC\Neurax` |
 | Arduino LCD and serial control | `projects/arduino-lcd-serial.html` | `arduino-lcd-serial` | `C:\Users\PC\arduino-lcd-serial` |
 | Python mini-projects | `projects/python-mini-projects.html` | `python-mini-projects` | `C:\Users\PC\python-mini-projects` |
+| Snowmobile drive shaft | `projects/snowmobile-shaft.html` | none, as it is coursework | OneDrive, `Escritorio\Y2 Course\Shaft design` |
 
 The project repos belong to `ManuelVillaviejaRomero`. On 8 December 2026 they were still private, so
 their Code links only work for Manuel until he makes them public.
 
-Selected work also has a tile for the snowmobile drive shaft (ME22007 coursework). It links to that
-card in Coursework (`#shaft`), not to a page of its own.
+The snowmobile shaft (ME22007) was a group of four. Manuel did the drive, bearing and stiffness calculations and the FEA, so those are "I" and the rest is "we".
 
 These are on his CV but not on the site yet, because there are no photos: the 3D-printed robot arm (CAD in OneDrive, `RobotARM`), the 5-inch FPV drone and the Team Bath Hydrobotics float probe caps. Add pages for them when Manuel provides photos or CAD screenshots.
 
@@ -82,7 +91,7 @@ These are on his CV but not on the site yet, because there are no photos: the 3D
 - **Voice:** plain and concrete, with British spelling. No contractions, semicolons or em dashes. "We" for team work and "I" only for his own part. Numbers one to nine in words, and digits with units (214 N, 30 cm, 87%).
 - **Skills:** at the strength his CV states. For example, Autodesk Inventor is beginner level, so never write "extensive".
 - **AI credit:** projects built with Claude Code say so on their page and in their README.
-- **Coursework:** short summaries only, never reports, code or files. The Titan aerocapture card is hidden in an HTML comment until it has been marked (it was due on 11 Dec 2026). The Team Bath Racing Electric card is a hidden placeholder. HTML comments are visible in the page source, so never put anything private in them.
+- **Coursework:** short summaries by default. Manuel chose to give the snowmobile shaft its own page with pictures (10 December 2026). Never publish reports, module briefs, code, calculation sheets, or the names or drawings of teammates. The Titan aerocapture page stays off the site until Manuel says it can go live. The Team Bath Racing Electric card is a hidden placeholder. HTML comments are visible in the page source, so never put anything private in them.
 - **Privacy:** no phone numbers or home address anywhere on the site or in the repo.
 
 ## How the images were made
@@ -93,7 +102,7 @@ These are on his CV but not on the site yet, because there are no photos: the 3D
 - **Python mini-projects:** window captures with the Win32 `PrintWindow` call. The tkinter windows are not DPI-aware at 150% scaling, so crop each capture to its top-left 1/1.5.
 - **Missile CFD:** Manuel's own Ansys screenshots, from `missile-cfd\images`.
 - **Arduino:** hand-written SVG diagrams, based on the notes at the top of the sketch.
-- **Shaft:** `assets/img/shaft-fea.webp` is cropped from Figure0001 of Manuel's own V1 Ansys report (`Escritorio\Project_shaft_design.mht` in OneDrive). The layout figures in the stage-gate PDF come from the module brief or were drawn by a script, so do not use them.
+- **Snowmobile shaft:** the Ansys pictures are cropped from Manuel's own screenshots of 17 November 2026, keeping only the Ansys viewport. The clip is his Fusion recording of 18 November, cropped, nine times faster and without sound. The sketch is his, turned into white lines. The shaft drawing and the bending moment chart are inline SVG made from the group's numbers. Do not use the final drawings (a teammate drew them, on the university template) or the pictures in the module brief.
 - **CV:** the newest PDF export of his master CV with the phone-number line replaced by his email, using PyMuPDF (the Store Python 3.12 has it). Never edit the master CV itself.
 
 ## Before every commit

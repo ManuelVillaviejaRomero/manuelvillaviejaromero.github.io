@@ -340,3 +340,18 @@ figure.globe { max-width: 460px; margin-inline: auto; }
   .marquee-viewport { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
   .marquee-list[aria-hidden="true"], .marquee-pause { display: none; }
 }
+
+/* About page */
+.site-nav a[aria-current="page"] { color: var(--yellow); }
+.about-page .about-grid { margin-top: 1.25rem; }
+.about-page .about-text p { color: var(--text); }
+.table-scroll { overflow-x: auto; }
+.spec.builds { max-width: none; min-width: 760px; }
+.spec.builds th[scope="row"] { width: 18%; color: var(--text); font-size: 13px; font-weight: 700; letter-spacing: 0; text-transform: none; }
+.spec.builds thead th { width: auto; }
+.kv { max-width: 980px; grid-template-columns: minmax(0, 1fr); border: 1px solid var(--block-line); }
+.kv div { display: grid; grid-template-columns: minmax(150px, 230px) minmax(0, 1fr); align-items: baseline; gap: .35rem 1.5rem; }
+.kv dt { margin: 0; }
+.kv dd { color: var(--text); }
+@media (max-width: 700px) { .kv div { grid-template-columns: minmax(0, 1fr); } }
+.about-actions { margin-top: 2rem; }

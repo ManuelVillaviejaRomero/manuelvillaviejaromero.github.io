@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About me · Manuel Villavieja Romero</title>
+  <meta name="description" content="About Manuel Villavieja Romero, an aerospace engineering student at the University of Bath from Málaga, Spain: what drives him, what he has built and what he aims for.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="./">Manuel Villavieja Romero</a>
+      <nav class="site-nav" aria-label="Sections">
+        <a href="./#projects">Projects</a>
+        <a href="./#coursework">Coursework</a>
+        <a href="./#skills">Skills</a>
+        <a href="about.html" aria-current="page">About</a>
+        <a href="./#contact">Contact</a>
+        <a class="nav-cv" href="assets/cv.pdf">CV (PDF)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap project about-page">
+    <p class="crumb"><a href="./">← Home</a></p>
+    <p class="label" aria-hidden="true"><span class="num">[ 00 ]</span><span class="prompt"><span class="ps">~$</span> whoami</span></p>
+    <h1>About me</h1>
+    <p class="lead">My name is Manuel Villavieja Romero. I grew up in Málaga, Spain, and moved to the UK in September 2025 to study MEng Aerospace Engineering at the University of Bath, with a year in industry. I speak Spanish and English, and I know the basics of German.</p>
+
+    <section aria-labelledby="story">
+      <h2 id="story">The basics</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>I have always had a passion for making things work, and I am not saying this to look good. I was in my school's robotics club from the age of six. I used to devour hours' worth of space content on YouTube about astronomy and spacecraft back when I was 10. I used to be the most interested kid in class, especially in science, mathematics and history, which was my favourite humanities subject.</p>
+          <p>I have tinkered and built contraptions with LEGO, and I used to play games like Kerbal Space Program, Factorio and Satisfactory, and Minecraft with the Create and GregTech mods. I am happiest designing mechanisms and systems. For me, heaven is just a world full of problems that I can fix.</p>
+          <p>Right now that means jet and rocket propulsion and space exploration. Since coming to the UK I have spent more of my own time on propulsion, reading up on ramjets and solid rocket motors and running <a href="projects/missile-cfd.html">my own CFD on a missile at Mach 3</a>.</p>
+          <p>I am very focused on getting to my dreams. On my usual day I get to campus at 6 am and do not leave until 9 pm or 10 pm. I have passion and I have grit. There have been many times when I have received bad results: I bombed one of my A-level exams, one of my design projects did not work and I almost failed part of my coursework. However, I always learnt from it, got back up and kept pushing forward, and I still finished my A-levels with an A* and three As.</p>
+        </div>
+        <aside class="sysinfo" aria-label="Summary">
+          <p class="card-bar"><span class="window-dots" aria-hidden="true"><span></span><span></span><span></span></span>summary.txt</p>
+          <div class="sysinfo-body">
+            <p class="sysinfo-user">manuel@bath</p>
+            <p class="sysinfo-rule" aria-hidden="true">------------</p>
+            <dl>
+              <dt>from</dt><dd>Málaga, Spain</dd>
+              <dt>degree</dt><dd>MEng Aerospace Engineering</dd>
+              <dt>uni</dt><dd>University of Bath, 2025 to 2030</dd>
+              <dt>seeking</dt><dd>12-month placement, 2027–28</dd>
+              <dt>focus</dt><dd>Jet and rocket propulsion, space exploration</dd>
+              <dt>speaks</dt><dd>Spanish, English, basic German</dd>
+              <dt>also</dt><dd>Kickboxing, bodybuilding</dd>
+            </dl>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section aria-labelledby="achievements">
+      <h2 id="achievements">Main achievements</h2>
+      <ul class="list">
+        <li>With Team Bath Hydrobotics we finished in the top three out of more than 180 entries in the Siemens Immersive Design Challenge 2026. I designed the top and bottom caps of our float probe.</li>
+        <li>I designed my own missile and taught myself CFD to see how it behaves at Mach 3.</li>
+        <li>I got 87% in Engineering Mathematics and 83% in Thermofluids in my first year at Bath.</li>
+        <li>I made a Python weather app, and my group made an orbital simulation.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="built">
+      <h2 id="built">Things I have built</h2>
+      <div class="table-scroll">
+        <table class="spec builds">
+          <thead>
+            <tr><th scope="col">Project</th><th scope="col">What I did</th><th scope="col">What came out of it</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row"><a href="projects/missile-cfd.html">Missile at Mach 3</a></th><td>Designed the airframe and simulated it in Ansys Fluent (density-based solver, k-ω SST turbulence model, 214k-cell mesh), after first checking my own SU2 workflow against published aerofoil data</td><td>A drag estimate of about 11.9 kN. The mesh kept failing until I traced the cause to an edge only 0.16 mm long at each fin tip, and fixed it</td></tr>
+            <tr><th scope="row">Robot arm</th><td>Designed it in Inventor, 3D-printed the parts and controlled its three servos from MATLAB through an Arduino, using potentiometers</td><td>Three joints and 30 cm of reach. The Arduino could not power all three servos, so I redesigned it around an external supply. This got me into the actuation subteam of Team Bath Hydrobotics</td></tr>
+            <tr><th scope="row">FPV drone</th><td>Built a 5-inch drone from bought parts and set it up in Betaflight</td><td>567 g for €165. I sorted out the budget and part compatibility, calibrated it and flew it</td></tr>
+            <tr><th scope="row">Float probe caps, Team Bath Hydrobotics</th><td>Designed the threaded top and bottom caps</td><td>Machined steel with three O-rings each. The top cap is lighter to shift the centre of mass downward, and our team reached the top three of the Siemens challenge</td></tr>
+            <tr><th scope="row"><a href="projects/hollowpoint.html">Hollowpoint</a></th><td>Built a complete game in Godot with Claude Code, an AI coding assistant</td><td>A twin-stick roguelite where every image and sound is generated by code, running at about 59 fps on a laptop</td></tr>
+            <tr><th scope="row"><a href="projects/worldgen.html">worldgen</a></th><td>Built a planet generator in Python, on a Voronoi grid, with Claude Code, an AI coding assistant</td><td>Plate tectonics simulated on a grid that covers the whole sphere, which you can watch in real time</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>I also made <a href="projects/python-mini-projects.html">a weather app and a set of small Python games</a>, <a href="projects/arduino-lcd-serial.html">an Arduino that drives an LCD and a buzzer from a Python menu</a>, and <a href="projects/neurax.html">Neurax</a>, a hub of brain-training games built with Claude Code.</p>
+    </section>
+
+    <section aria-labelledby="background">
+      <h2 id="background">Background</h2>
+      <ul class="list">
+        <li><strong>University of Bath</strong>, MEng Aerospace Engineering with a year in industry (2025 to 2030).</li>
+        <li><strong>Team Bath Hydrobotics</strong> (2025 to present). Besides the probe caps, I helped assemble the probe and made the electronics holder 30% lighter.</li>
+        <li><strong>Farmacia Mata, Málaga</strong>, Pharmacy Assistant (summer 2025). Stock, the front desk and compounding medicines in the on-site lab.</li>
+        <li><strong>Sunny View School, Málaga</strong>. A-levels: Mathematics A*, Further Mathematics A, Physics A and Chemistry A.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="how">
+      <h2 id="how">How I work</h2>
+      <dl class="tb-fields kv">
+        <div><dt>What gets me going</dt><dd>A clear plan and work to do.</dd></div>
+        <div><dt>What frustrates me</dt><dd>When decisions are arbitrary.</dd></div>
+        <div><dt>Strengths</dt><dd>Work ethic, solving technical problems and organisation.</dd></div>
+        <div><dt>What I am working on</dt><dd>My degree (aerospace does earn its reputation). When I have free time, I look for ways to improve my routine.</dd></div>
+        <div><dt>How I communicate</dt><dd>I say things directly and try to communicate as simply as possible.</dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="outside">
+      <h2 id="outside">Outside engineering</h2>
+      <p>I am on the University of Bath kickboxing team. I am also a bodybuilder. I have done a whole course's worth of research into hypertrophy, and I treat it more like a science and a way of life.</p>
+      <p>I am very religious. I am Events Manager for the Catholic Society at the University of Bath, and a member of the Confraternity of the Holy Sepulchre and Our Lady of Solitude and of the Confraternity of the True Cross. I was also part of the ecclesiastical choir of the Confraternity of Christ of Love and Our Lady of Charity.</p>
+      <p>My faith is the central pillar I organise my life around. What I love the most about my religion is that there are no compromises with yourself. God has a standard, and if you fall he will pick you back up and set you straight. But he still wishes for perfection. I too want to achieve holy perfection, even if it is impossible.</p>
+      <p>I have read many books on space, like <cite>Rocket Men</cite> by Robert Kurson.</p>
+    </section>
+
+    <section aria-labelledby="vision">
+      <h2 id="vision">My vision</h2>
+      <p>It has been five years since I first discovered the philosophy of trying to be better and improving oneself. If I keep going, in five years I will be unrecognisable. I am convinced that if I keep it up, I will achieve all my dreams regardless of luck. I want to be in a community where I can find like-minded individuals that push me to new heights.</p>
+      <p>I moved from Spain to the UK as I did not want to be restricted, and my next step is San Francisco. I want to make an impact worldwide through rocket propulsion and push humanity to its next level. I myself am standing on the shoulders of the giants that were our ancestors. It is only natural to want to be the next stepping stone.</p>
+      <div class="actions about-actions">
+        <a class="button primary" href="assets/cv.pdf">Download CV (PDF)</a>
+        <a class="button" href="https://www.linkedin.com/in/manuel-villavieja-romero/">LinkedIn</a>
+        <a class="button" href="https://github.com/ManuelVillaviejaRomero">GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>© 2026 Manuel Villavieja Romero</span>
+      <span><a href="https://www.linkedin.com/in/manuel-villavieja-romero/">LinkedIn</a> · <a href="https://github.com/ManuelVillaviejaRomero">GitHub</a></span>
+    </div>
+  </footer>
+</body>
+</html>

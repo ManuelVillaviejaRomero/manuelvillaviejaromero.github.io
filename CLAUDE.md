@@ -1,6 +1,6 @@
 # Portfolio site: context for Claude
 
-Last updated: 10 December 2026
+Last updated: 12 December 2026
 
 Manuel Villavieja Romero's portfolio, a static site on GitHub Pages at
 https://manuelvillaviejaromero.github.io (repo `ManuelVillaviejaRomero/manuelvillaviejaromero.github.io`).
@@ -32,12 +32,13 @@ Plain HTML and CSS, with no build step and no JavaScript.
 | Path | What it is |
 |---|---|
 | `index.html` | Home page: hero, Selected work strip, the snowmobile section, all projects, coursework, skills, about and contact |
+| `about.html` | About page, from Manuel's own exponential README (github.com/ManuelVillaviejaRomero/exponential) |
 | `projects/<name>.html` | One page per project, linked from its card |
 | `templates/project.html` | A blank project page to copy. It is not linked, and `robots.txt` keeps it out of search results |
 | `styles.css` | All the styling, in sections that follow the page from top to bottom |
 | `assets/img/` | Card images (16:9 WebP) and one folder of images per project |
 | `assets/cv.pdf` | Web copy of the CV, with the phone numbers removed. Linked from the header, the hero and the contact block |
-| `tools/check_site.py` | Checks links, anchors, image sizes, alt text and the writing-style rules |
+| `tools/check_site.py` | Checks every page at the top level and in `projects/`: links, anchors, image sizes, alt text and the writing-style rules |
 | `robots.txt` | Keeps `templates/` and `tools/` out of search results |
 | `DESIGN_PROMPT.md` | An older prompt for starting a separate Design chat about the site |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
@@ -92,6 +93,7 @@ These are on his CV but not on the site yet, because there are no photos: the 3D
 - **Skills:** at the strength his CV states. For example, Autodesk Inventor is beginner level, so never write "extensive".
 - **AI credit:** projects built with Claude Code say so on their page and in their README.
 - **Coursework:** short summaries by default. Manuel chose to give the snowmobile shaft its own page with pictures (10 December 2026). Never publish reports, module briefs, code, calculation sheets, or the names or drawings of teammates. The Titan aerocapture page stays off the site until Manuel says it can go live. The Team Bath Racing Electric card is a hidden placeholder. HTML comments are visible in the page source, so never put anything private in them.
+- **About page:** the text is Manuel's own, from his public exponential README. Keep his words and only bring them in line with the rules above (for example, no contractions). Update it when he updates the README.
 - **Privacy:** no phone numbers or home address anywhere on the site or in the repo.
 
 ## How the images were made

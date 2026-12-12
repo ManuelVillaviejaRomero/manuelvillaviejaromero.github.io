@@ -11,7 +11,7 @@ from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = [ROOT / "index.html", *sorted((ROOT / "projects").glob("*.html"))]
+PAGES = [*sorted(ROOT.glob("*.html")), *sorted((ROOT / "projects").glob("*.html"))]
 VOID = {"meta", "link", "img", "br", "hr", "input", "source"}
 AVOID = ["passionate", "leverage", "robust", "showcase", "innovative", "unique", "cutting-edge",
          "moreover", "furthermore", "additionally", "i believe", "truly", "excited", "thrive",

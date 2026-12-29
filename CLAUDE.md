@@ -1,6 +1,6 @@
 # Portfolio site: context for Claude
 
-Last updated: 12 December 2026
+Last updated: 29 December 2026
 
 Manuel Villavieja Romero's portfolio, a static site on GitHub Pages at
 https://manuelvillaviejaromero.github.io (repo `ManuelVillaviejaRomero/manuelvillaviejaromero.github.io`).
@@ -64,7 +64,7 @@ the class `clip-still`, which replaces it for visitors who ask for reduced motio
 2. Put its images in `assets/img/<repo-name>/` as WebP, and a 16:9 card image at `assets/img/<repo-name>.webp`. Every `<img>` needs `width` and `height` that match the file, and alt text.
 3. In `index.html`, copy one `<article class="card">` under All projects and give it the next number in its window bar.
 4. To feature it in Selected work, copy one `<li>` tile into **both** lists of the strip. The copy in the second list keeps `tabindex="-1"` on its link.
-5. Update the previous and next links of its neighbours. The project pages link in a loop, in this order: missile-cfd, hollowpoint, worldgen, neurax, arduino-lcd-serial, python-mini-projects, snowmobile-shaft, then back to missile-cfd. Their labels are numbered `[ 01 ]` to `[ 07 ]` in the same order.
+5. Update the previous and next links of its neighbours. The project pages link in a loop, in this order: missile-cfd, hollowpoint, worldgen, neurax, arduino-lcd-serial, python-mini-projects, snowmobile-shaft, titan-aerocapture, then back to missile-cfd. Their labels are numbered `[ 01 ]` to `[ 08 ]` in the same order.
 6. Run the checks below, then commit and push.
 
 ## Projects
@@ -78,6 +78,7 @@ the class `clip-still`, which replaces it for visitors who ask for reduced motio
 | Arduino LCD and serial control | `projects/arduino-lcd-serial.html` | `arduino-lcd-serial` | `C:\Users\PC\arduino-lcd-serial` |
 | Python mini-projects | `projects/python-mini-projects.html` | `python-mini-projects` | `C:\Users\PC\python-mini-projects` |
 | Snowmobile drive shaft | `projects/snowmobile-shaft.html` | none, as it is coursework | OneDrive, `Escritorio\Y2 Course\Shaft design` |
+| Titan aerocapture | `projects/titan-aerocapture.html` | none, as it is coursework | OneDrive, `Escritorio\Y2 Course\Computation` |
 
 The project repos belong to `ManuelVillaviejaRomero`. On 8 December 2026 they were still private, so
 their Code links only work for Manuel until he makes them public.
@@ -92,7 +93,7 @@ These are on his CV but not on the site yet, because there are no photos: the 3D
 - **Voice:** plain and concrete, with British spelling. No contractions, semicolons or em dashes. "We" for team work and "I" only for his own part. Numbers one to nine in words, and digits with units (214 N, 30 cm, 87%).
 - **Skills:** at the strength his CV states. For example, Autodesk Inventor is beginner level, so never write "extensive".
 - **AI credit:** projects built with Claude Code say so on their page and in their README.
-- **Coursework:** short summaries by default. Manuel chose to give the snowmobile shaft its own page with pictures (10 December 2026). Never publish reports, module briefs, code, calculation sheets, or the names or drawings of teammates. The Titan aerocapture page stays off the site until Manuel says it can go live. The Team Bath Racing Electric card is a hidden placeholder. HTML comments are visible in the page source, so never put anything private in them.
+- **Coursework:** short summaries by default. Manuel chose to give the snowmobile shaft its own page with pictures (10 December 2026). Never publish reports, module briefs, code, calculation sheets, or the names or drawings of teammates. He asked for a page on the Titan aerocapture simulation on 29 December 2026. Its code and its density table, which the module supplied, stay off the site. The Team Bath Racing Electric card is a hidden placeholder. HTML comments are visible in the page source, so never put anything private in them.
 - **About page:** only Manuel's life outside engineering and work, as he asked on 12 December 2026. Engineering belongs on the rest of the site. The text is his own, from his public exponential README. Keep his words and only bring them in line with the rules above (for example, no contractions). Update it when he updates the README.
 - **Privacy:** no phone numbers or home address anywhere on the site or in the repo.
 
@@ -105,6 +106,7 @@ These are on his CV but not on the site yet, because there are no photos: the 3D
 - **Missile CFD:** Manuel's own Ansys screenshots, from `missile-cfd\images`.
 - **Arduino:** hand-written SVG diagrams, based on the notes at the top of the sketch.
 - **Snowmobile shaft:** the Ansys pictures are cropped from Manuel's own screenshots of 17 November 2026, keeping only the Ansys viewport. The clip is his Fusion recording of 18 November, cropped, nine times faster and without sound. The sketch is his, turned into white lines. The shaft drawing and the bending moment chart are inline SVG made from the group's numbers. Do not use the final drawings (a teammate drew them, on the university template) or the pictures in the module brief.
+- **Titan aerocapture:** the two 3D pictures are crops of the graph that the group's program draws. The three-angle drawing is inline SVG. Its paths were rebuilt from the group's 2D results (orbit heights, landing sites and landing time), with a density curve fitted to match them.
 - **CV:** the newest PDF export of his master CV with the phone-number line replaced by his email, using PyMuPDF (the Store Python 3.12 has it). Never edit the master CV itself.
 
 ## Before every commit

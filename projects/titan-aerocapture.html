@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Titan aerocapture · Manuel Villavieja Romero</title>
+  <meta name="description" content="A group project that simulates a spacecraft using the atmosphere of Titan to slow down into orbit, written in Python with numpy.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../">Manuel Villavieja Romero</a>
+      <nav class="site-nav" aria-label="Sections">
+        <a href="../#projects">Projects</a>
+        <a href="../#coursework">Coursework</a>
+        <a href="../#skills">Skills</a>
+        <a href="../about.html">About</a>
+        <a href="../#contact">Contact</a>
+        <a class="nav-cv" href="../assets/cv.pdf">CV (PDF)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap project">
+    <p class="crumb"><a href="../#projects">← All projects</a></p>
+    <p class="label" aria-hidden="true"><span class="num">[ 08 ]</span><span class="prompt"><span class="ps">~$</span> cd projects/titan-aerocapture</span></p>
+    <h1>Titan aerocapture</h1>
+    <p class="lead">A simulation of a spacecraft that arrives at Titan, the largest moon of Saturn, at 6.5 km/s and uses drag in its atmosphere to drop into orbit. As a group, we found the approach angle that works, first in 2D and then in 3D.</p>
+    <ul class="tags"><li>Python</li><li>numpy</li><li>Numerical methods</li><li>Orbital mechanics</li><li>Claude Code</li></ul>
+
+    <figure>
+      <img src="../assets/img/titan-aerocapture/orbit-3d.webp" width="864" height="486"
+           alt="3D plot of a green flight path around an orange Titan, with a cyan dot at the top of the orbit and a red cross at the landing site">
+      <figcaption>The 3D flight. The spacecraft comes in along the straight line, dips into the atmosphere, climbs to 9,000 km (cyan dot) and lands at the red cross.</figcaption>
+    </figure>
+
+    <div class="facts">
+      <div><strong>6.5 km/s</strong><span>arrival speed</span></div>
+      <div><strong>4.612°</strong><span>approach angle found</span></div>
+      <div><strong>3.1 g</strong><span>peak deceleration</span></div>
+      <div><strong>34 → 1 min</strong><span>time to find the angle</span></div>
+    </div>
+
+    <section aria-labelledby="problem">
+      <h2 id="problem">The problem</h2>
+      <p>Getting into orbit normally takes a lot of fuel. Aerocapture uses the drag of an atmosphere instead. The spacecraft dips in, loses speed and climbs back out into orbit.</p>
+      <p>The angle decides everything. Too shallow and the spacecraft flies past Titan. Too steep and it crashes on the first pass. We had to find the angle that leaves it in an orbit reaching 9,000 km above the surface.</p>
+      <figure class="chart orbits">
+        <div class="sheet">
+        <svg viewBox="0 0 760 608" role="img" aria-label="Three flight paths drawn at the same scale. At an approach angle of 4.887 degrees the orbit reaches 11,314 km above Titan, at 4.884 degrees it reaches 9,000 km, and at 4.875 degrees only 4,618 km.">
+          <circle class="orb-titan" cx="156" cy="284" r="103"/>
+          <text class="orb-name" x="156" y="289">Titan</text>
+          <path class="orb high" d="M57.7 22.8L56.8 33.3L56 43.8L55.1 54.4L54.3 64.9L53.5 75.5L52.7 86L51.9 96.6L51.1 107.2L50.3 117.8L49.5 128.5L48.7 139.2L48 149.8L47.3 160.6L46.6 170.8L46 180.5L45.4 190.2L44.8 199.9L44.3 209.6L43.8 219.4L43.4 229.2L43 239L42.6 248.8L42.3 258.6L42 268.6L41.9 278.5L41.8 288.3L42 298L42.4 307.7L43.3 317.4L44.6 326.9L46.3 336.5L48.4 345.9L51 355.2L54.1 364.4L57.5 373.5L61.3 382.4L65.4 391.1L69.9 399.6L74.7 408L79.9 416.2L85.3 424.2L91.3 432.3L97.6 440.3L104.1 447.9L110.6 455.1L117.8 462.4L125.5 469.9L133.3 476.9L141.1 483.5L148.9 489.8L156.8 495.7L165.1 501.7L174 507.6L182.8 513.1L191.5 518.3L200.2 523.1L208.9 527.7L217.9 532.2L227.4 536.5L236.8 540.6L246 544.4L255.2 547.8L264.7 551.2L274.6 554.4L284.3 557.3L293.9 560L303.3 562.4L313.1 564.6L323.1 566.6L333 568.4L342.7 570L352.6 571.3L362.8 572.5L372.8 573.3L382.6 574L392.6 574.4L402.8 574.6L412.8 574.6L422.5 574.4L432.4 573.9L442.5 573.2L452.3 572.2L461.9 571.1L471.9 569.6L481.7 567.9L491.2 566L501.1 563.8L510.7 561.4L520 558.7L529.7 555.7L539 552.5L548.1 549.1L557.3 545.4L566.3 541.4L575.2 537.1L584 532.5L592.4 527.7L601 522.5L609.2 517.1L617.2 511.4L625 505.3L632.5 499.1L639.9 492.5L646.9 485.6L653.7 478.5L660.1 471L666.2 463.3L671.9 455.4L677.3 447.1L682.2 438.7L686.6 430.2L690.8 421.1L694.5 412L697.6 402.7L700.3 393.4L702.5 383.9L704.2 374.3L705.4 364.7L706 355L706.2 345.2L705.9 335.3L705.1 325.4L703.8 315.9L702.1 306.3L699.8 296.7L697.2 287.3L694.1 278.1L690.6 268.9L686.7 259.9L682.5 251.1L677.8 242.3L672.9 234L667.6 225.6L662 217.6L656.2 209.7L649.9 201.9L643.6 194.6L637 187.3L630.1 180.3L623 173.5L615.7 166.8L608.1 160.4L600.4 154.2L592.4 148.1L584.6 142.5L576.4 137L567.9 131.6L559.6 126.6L551 121.7L542.1 116.9L533.2 112.5L524.3 108.2L515.2 104.2L506 100.4L497 96.8L487.6 93.4L478 90.2L468.5 87.2L459.1 84.5L449.4 82L439.5 79.6L429.7 77.5L420.1 75.7L410.3 74L400.2 72.6L389.9 71.3L380.2 70.3L370.3 69.6L360.2 69L349.9 68.7L339.8 68.6L330.1 68.8L320.1 69.2L310 69.8L299.6 70.7L289.1 71.9L279.5 73.3L269.7 74.9L259.7 76.8L249.6 79L239.3 81.5L229.5 84.3L220.1 87.1L210.6 90.4L201.1 93.9L191.4 97.8L181.7 102.2L171.9 107L163.2 111.5L154.6 116.4L146 121.8L137.7 127.3L129.8 133L122.2 139L114.8 145.2L107.6 151.7L100.7 158.5L94.1 165.6L87.8 173L81.8 180.6L76.2 188.5L70.9 196.7L66.1 205L61.6 213.6L57.7 222.4L54.2 231.4L51.6 240.7L50.7 250.3L57.2 255"/>
+          <path class="orb low" d="M57.7 22.8L56.9 33.3L56 43.8L55.2 54.4L54.4 64.9L53.5 75.5L52.7 86L51.9 96.6L51.1 107.2L50.3 117.9L49.6 128.5L48.8 139.2L48.1 149.9L47.3 160.6L46.7 170.8L46.1 180.5L45.5 190.2L44.9 199.9L44.4 209.7L43.9 219.4L43.5 229.2L43 239L42.7 248.8L42.4 258.6L42.1 268.5L42 278.3L41.9 288.2L42.1 297.9L42.6 307.5L43.5 317.1L45 326.7L46.9 336.2L49.4 345.5L52.4 354.7L55.9 363.8L59.8 372.6L64.2 381.2L69.1 389.6L74.3 397.7L80 405.5L86 413.1L92.5 420.3L99.2 427.2L106.3 433.9L114.3 440.7L122.5 446.9L130.7 452.7L139 457.9L147.9 462.9L157.4 467.7L166.8 471.9L176.3 475.5L185.6 478.7L194.9 481.4L205.1 483.9L215.2 485.8L225.2 487.3L234.9 488.3L245 488.8L255.4 488.9L265.5 488.5L275.4 487.6L285 486.3L295.2 484.5L305.1 482.1L314.6 479.4L323.9 476.2L333.1 472.5L342.4 468.2L351.2 463.5L359.6 458.5L367.6 453.1L375.8 446.9L383.5 440.4L390.7 433.5L397.4 426.3L403.6 418.8L409.3 411.1L414.9 402.5L419.9 393.7L424.3 384.6L428.1 375.3L431.4 365.8L434 356.1L436 346.2L437.4 336.2L438.2 326.1L438.3 316L437.9 306L436.8 296.4L435.3 286.8L433.1 277.1L430.3 267.5L427 257.9L423.2 248.7L419 239.9L414.3 231.2L409 222.6L403.2 214.1L397.3 206.5L390.9 199L384 191.6L376.6 184.5L369 177.9L361.4 171.8L353.2 166L344.6 160.4L335.6 155.1L327 150.6L318 146.4L308.6 142.5L298.8 139L289.1 136L279.7 133.5L269.9 131.5L259.8 129.8L249.4 128.6L238.7 127.8L229 127.6L219.1 127.8L209 128.6L198.6 129.8L189.1 131.4L179.7 133.4L170.3 135.9L161.2 138.8L152.1 142.2L143.2 146.1L134.6 150.3L126.1 155L117.9 160.2L110 165.8L102.5 171.7L95.2 178.1L88.3 184.9L81.8 192.1L75.8 199.7L70.3 207.6L65.6 216.1L62.5 225.2L67.7 231.1"/>
+          <path class="orb right" d="M57.7 22.8L56.8 33.3L56 43.8L55.2 54.4L54.3 64.9L53.5 75.5L52.7 86L51.9 96.6L51.1 107.2L50.3 117.8L49.5 128.5L48.8 139.2L48 149.9L47.3 160.6L46.6 170.8L46 180.5L45.4 190.2L44.9 199.9L44.3 209.6L43.8 219.4L43.4 229.2L43 239L42.6 248.8L42.3 258.6L42.1 268.6L41.9 278.4L41.8 288.2L42 297.9L42.5 307.6L43.3 317.3L44.7 326.8L46.4 336.3L48.6 345.7L51.3 355L54.4 364.2L58 373.2L61.9 382.1L66.2 390.8L70.9 399.3L75.9 407.5L81.3 415.6L86.9 423.5L93.3 431.5L99.7 439.1L106.3 446.4L113.4 453.7L121.2 461L129.1 467.9L137 474.4L144.9 480.5L152.9 486.2L161.4 491.9L170.4 497.5L179.3 502.7L188.2 507.5L197.1 511.9L205.8 516L215.5 520.2L225.1 524L234.6 527.4L244 530.5L253.3 533.3L263.3 536L273.2 538.4L283 540.5L292.6 542.3L302.5 543.8L312.6 545.1L322.6 546L332.4 546.7L342.4 547.1L352.5 547.3L362.5 547.1L372.2 546.7L382.1 546L392.1 545L401.9 543.7L411.4 542.2L421.4 540.2L431 538L440.4 535.6L450.2 532.7L459.6 529.6L468.7 526.3L478.1 522.4L487.1 518.4L495.9 514.1L504.7 509.3L513.2 504.2L521.4 499L529.6 493.2L537.4 487.2L544.8 481L552.2 474.3L559.2 467.3L565.7 460.2L572.1 452.5L578 444.6L583.5 436.5L588.5 428.3L593.3 419.5L597.5 410.6L601.3 401.5L604.5 392.3L607.2 382.9L609.5 373.5L611.2 363.9L612.3 354.3L613 344.6L613.2 334.8L612.8 324.9L611.9 315L610.5 305.3L608.7 295.8L606.3 286.3L603.5 276.8L600.2 267.5L596.6 258.4L592.5 249.4L588 240.7L583.2 232.2L577.9 223.8L572.4 215.6L566.5 207.7L560.3 200L553.8 192.5L547.1 185.3L540.1 178.2L532.8 171.5L525.4 165L517.6 158.7L509.7 152.7L501.7 147L493.4 141.5L484.7 136.1L476.2 131.2L467.5 126.5L458.4 121.9L449.6 117.8L440.6 113.9L431.2 110.2L421.6 106.7L412.4 103.6L402.9 100.7L393.2 98L383.1 95.6L373.7 93.6L364 91.8L354 90.2L343.8 88.9L333.8 87.9L324 87.2L314 86.7L303.8 86.5L293.4 86.7L283.3 87.1L273.5 87.8L263.6 88.8L253.4 90.2L243.1 91.8L232.6 93.9L223.2 96.1L213.6 98.6L203.9 101.5L194.1 104.8L184.2 108.6L174.2 112.8L165.5 116.8L156.7 121.3L148.1 126.1L139.8 131.1L131.8 136.4L123.9 142.1L116.3 148.1L108.9 154.3L101.8 161L95 167.9L88.5 175.1L82.4 182.6L76.6 190.4L71.2 198.4L66.3 206.7L61.8 215.3L57.8 224.1L54.4 233.2L52.4 242.7L56.8 249.9L58.6 250.5"/>
+          <path class="orb-arrow" d="M50 34.8L56 45.8L62 34.8"/>
+          <text class="ch-name" x="72" y="39.8">arriving at 6.5 km/s</text>
+          <circle class="orb-dot high" cx="703.5" cy="378.4" r="5.5"><title>4.887°: the orbit reaches 11,314 km above the surface</title></circle>
+          <text class="ch-value" x="690.5" y="374.4" text-anchor="end">4.887°</text><text class="ch-name" x="690.5" y="391.4" text-anchor="end">11,314 km</text>
+          <circle class="orb-dot low" cx="432" cy="363.5" r="5.5"><title>4.875°: the orbit reaches 4,618 km above the surface</title></circle>
+          <text class="ch-value" x="419" y="359.5" text-anchor="end">4.875°</text><text class="ch-name" x="419" y="376.5" text-anchor="end">4,618 km</text>
+          <circle class="orb-dot right" cx="610" cy="370.9" r="5.5"><title>4.884°: the orbit reaches 9,000 km above the surface</title></circle>
+          <text class="ch-value" x="597" y="366.9" text-anchor="end">4.884°</text><text class="ch-name" x="597" y="383.9" text-anchor="end">9,000 km</text>
+        </svg>
+        </div>
+        <figcaption>Three approach angles, all within about a hundredth of a degree, redrawn from our 2D results. Only the yellow one reaches the right height.</figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="model">
+      <h2 id="model">The model</h2>
+      <p>I derived the equations of motion by hand from a free-body diagram. The 2D version has gravity and drag, with the air density taken from a table of Titan's atmosphere. The 3D version adds lift and an atmosphere that rotates with the moon, which carries the spacecraft 49 km out of its original plane by the time it lands.</p>
+      <table class="spec">
+        <tbody>
+          <tr><th scope="row">Spacecraft</th><td>2,000 kg, 14 m² frontal area, drag coefficient 1.2</td></tr>
+          <tr><th scope="row">Start</th><td>12,000 km across and 2,000 km up from the centre of Titan, at 6.5 km/s</td></tr>
+          <tr><th scope="row">Titan</th><td>2,574 km radius, 1.3452 × 10²³ kg</td></tr>
+          <tr><th scope="row">2D solver</th><td>Fourth-order Runge-Kutta with 1 s steps</td></tr>
+          <tr><th scope="row">3D solver</th><td>Fourth and fifth-order Runge-Kutta, with steps from 0.01 s to 20 s</td></tr>
+          <tr><th scope="row">Not modelled</th><td>Heating, shock waves and changes in drag coefficient</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="angle">
+      <h2 id="angle">Finding the angle</h2>
+      <p>Every angle means simulating a whole flight, so a good search needs few of them. We compared three methods.</p>
+      <table class="spec">
+        <thead>
+          <tr><td></td><th scope="col">Error after four tries</th><th scope="col">Tries needed</th><th scope="col">From a poor guess</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Bracketing</th><td>493 km</td><td>16</td><td>Works</td></tr>
+          <tr><th scope="row">Secant</th><td>29 km</td><td>6</td><td>Fails</td></tr>
+          <tr><th scope="row">Brent</th><td>88 km</td><td>6</td><td>Works</td></tr>
+        </tbody>
+      </table>
+      <p>Our version of Brent's method was the best choice. It takes a secant step when that is safe, and halves the range when it is not. It needed as few tries as the secant method, and it still worked when the starting angles were far from the answer.</p>
+    </section>
+
+    <section aria-labelledby="results">
+      <h2 id="results">Results</h2>
+      <p>The 3D model needs an approach angle of 4.612°, compared with 4.884° in 2D. At that angle, the spacecraft drops to 265 km above the surface and slows from 6.8 to 2.2 km/s in about 10 minutes, with a peak of 3.1 g. It climbs to 9,000 km, falls back and lands 12.8 hours after the start.</p>
+      <p>The angle has to be precise. Changing it by 0.001° moves the top of the orbit by about 270 km.</p>
+      <figure class="narrow">
+        <img src="../assets/img/titan-aerocapture/graph-3d.webp" width="740" height="779" loading="lazy"
+             alt="The same 3D plot with its axes in kilometres, and a legend giving the landing latitude of 39.9 degrees and the 9,000 km altitude at the top of the orbit">
+        <figcaption>The graph our program draws, with the landing site and the top of the orbit marked.</figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="faster">
+      <h2 id="faster">Making it faster</h2>
+      <p>The first 3D search took 34 minutes. The solver was limited to 1 s steps, even on the long coast around the orbit, and the search carried on after it had found the answer. Letting the steps grow to 20 s and stopping within 100 m of the target cut that to about one minute, with the same result.</p>
+    </section>
+
+    <section aria-labelledby="built">
+      <h2 id="built">How we built it</h2>
+      <p>This was group coursework for ME22011, our engineering computation module. I wrote the code in Python with numpy and matplotlib, using Claude Code, an AI coding assistant, as a pair programmer. The solver and the search methods are our own, without SciPy. The drawing of the three angles was made for this site, to match our results.</p>
+    </section>
+
+    <nav class="pager" aria-label="More projects">
+      <a href="snowmobile-shaft.html">← Snowmobile drive shaft</a>
+      <a href="missile-cfd.html">Mach 3 missile CFD →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>© 2026 Manuel Villavieja Romero</span>
+      <span><a href="https://www.linkedin.com/in/manuel-villavieja-romero/">LinkedIn</a> · <a href="https://github.com/ManuelVillaviejaRomero">GitHub</a></span>
+    </div>
+  </footer>
+</body>
+</html>

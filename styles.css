@@ -156,7 +156,7 @@ h3 { margin: 0; font-size: 1.05rem; letter-spacing: -.01em; }
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
 }
-.marquee-track { display: flex; width: max-content; animation: marquee-scroll 60s linear infinite; }
+.marquee-track { display: flex; width: max-content; animation: marquee-scroll 70s linear infinite; }
 .marquee:hover .marquee-track,
 .marquee:focus-within .marquee-track,
 .marquee-toggle:checked ~ .marquee .marquee-track { animation-play-state: paused; }
@@ -210,6 +210,19 @@ h3 { margin: 0; font-size: 1.05rem; letter-spacing: -.01em; }
 .ch-dot.ours { fill: var(--yellow); }
 .ch-dot.other { fill: #9a9a9a; }
 .ch-hit { fill: transparent; }
+
+.orbits .sheet svg { min-width: 560px; max-width: 800px; }
+.orb-titan { fill: #a8702c; }
+.orb-name { fill: #0a0a0a; font-weight: 700; text-anchor: middle; }
+.orb { fill: none; stroke-width: 2.2; stroke-linejoin: round; }
+.orb.high { stroke: #9a9a9a; stroke-dasharray: 7 5; }
+.orb.low { stroke: var(--orange); }
+.orb.right { stroke: var(--yellow); }
+.orb-dot { stroke: #0f0f0f; stroke-width: 2; }
+.orb-dot.high { fill: #9a9a9a; }
+.orb-dot.low { fill: var(--orange); }
+.orb-dot.right { fill: var(--yellow); }
+.orb-arrow { fill: none; stroke: var(--yellow); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Short silent clips. Visitors who ask for reduced motion get a still picture instead */
 .clip .clip-still { display: none; }

@@ -107,7 +107,7 @@ These are on his CV but not on the site yet, because there are no photos: the 3D
 - **Arduino:** hand-written SVG diagrams, based on the notes at the top of the sketch.
 - **Snowmobile shaft:** the Ansys pictures are cropped from Manuel's own screenshots of 17 November 2026, keeping only the Ansys viewport. The clip is his Fusion recording of 18 November, cropped, nine times faster and without sound. The sketch is his, turned into white lines. The shaft drawing and the bending moment chart are inline SVG made from the group's numbers. Do not use the final drawings (a teammate drew them, on the university template) or the pictures in the module brief.
 - **Titan aerocapture:** the two 3D pictures are crops of the graph that the group's program draws. The three-angle drawing is inline SVG. Its paths were rebuilt from the group's 2D results (orbit heights, landing sites and landing time), with a density curve fitted to match them.
-- **CV:** the newest PDF export of his master CV with the phone-number line replaced by his email, using PyMuPDF (the Store Python 3.12 has it). Never edit the master CV itself.
+- **CV:** `tools/update_cv.py` makes `assets/cv.pdf` from the official PDF, `CV/Villavieja_Manuel_CV_Bath_AeroEng.pdf` in the private `placements` repo, with the phone numbers removed. Manuel asked on 29 December 2026 for the site copy to follow that file. Never edit the official CV itself.
 
 ## Before every commit
 
